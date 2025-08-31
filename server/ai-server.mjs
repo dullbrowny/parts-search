@@ -1,3 +1,4 @@
+import { normThread, normHead, toIntOrNull, buildMeiliFilterFromSlots } from '../scripts/slot-utils.mjs';
 // server/ai-server.mjs
 import 'dotenv/config';
 import express from 'express';
@@ -64,12 +65,19 @@ Only return JSON.`;
     const txt = resp.choices?.[0]?.message?.content || '{}';
     const parsed = JSON.parse(txt);
     // ensure shape
-    return {
+    {
+    const slots = {
       thread: parsed.thread ?? null,
       length: parsed.length ?? null,
       head: parsed.head ?? null,
       exact: !!parsed.exact,
     };
+    slots.thread = slots.thread ? normThread(slots.thread) : null;
+    const n = toIntOrNull(slots.length);
+    slots.length = n ?? (slots.length === '' ? null : slots.length);
+    slots.head = normHead(slots.head);
+    return slots;
+  }
   } catch {
     return simpleExtract(query);
   }
@@ -156,9 +164,9 @@ app.get('/api/health', async (req, res) => {
 app.post('/api/ai/extract', async (req, res) => {
   const { query = '' } = req.body || {};
   const slots = await llmExtract(query);
-  res.json({ ok: true, slots });
+  const filter = buildMeiliFilterFromSlots(slots);
+  res.json({ ok: true, slots, filter });
 });
-
 app.post('/api/ai/rerank', async (req, res) => {
   const { query = '', candidates = [] } = req.body || {};
   const ranked = await rerankWithLLM(query, candidates);
@@ -179,4 +187,18 @@ app.post('/api/ai/search', async (req, res) => {
 app.listen(PORT, () => {
   console.log(`[ai-server] listening on http://localhost:${PORT}`);
   console.log(`[ai-server] Meili index="${MEILI_INDEX}" host=${MEILI_HOST} | OpenAI=${!!openai}`);
+});
+
+
+app.post('/api/ai/exact-search', async (req, res) => {
+  const { query = '', limit = 20 } = req.body || {};
+  try {
+    const slots = await llmExtract(query);
+    const filter = buildMeiliFilterFromSlots(slots);
+    const q = slots.exact ? '' : query;
+    const r = await idx().search(q, { filter, limit: limit || 20 });
+    res.json({ ok: true, filter, slots, results: r.hits || [] });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: String(e) });
+  }
 });

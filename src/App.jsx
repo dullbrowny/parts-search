@@ -106,6 +106,7 @@ function uniq(arr) {
 const MEILI_URL   = import.meta.env.VITE_MEILI_URL || '';
 const MEILI_KEY   = import.meta.env.VITE_MEILI_KEY || '';
 const MEILI_INDEX = import.meta.env.VITE_MEILI_INDEX || 'parts';
+const AI_URL      = import.meta.env.VITE_AI_URL || '';
 const USE_MEILI   = !!(MEILI_URL && MEILI_KEY);
 
 async function meiliSearch({ q, filters, limit = 20 }) {
@@ -114,7 +115,7 @@ async function meiliSearch({ q, filters, limit = 20 }) {
   if (filters.category) filter.push(`category = "${filters.category.replace(/"/g, '\\"')}"`);
   if (filters.thread)   filter.push(`thread = "${filters.thread}"`);
   if (filters.head)     filter.push(`head = "${filters.head}"`);
-  if (filters.length_mm) filter.push(`length_mm = ${Number(filters.length_mm)}`);
+  if (filters.length_mm) filter.push(`(length = ${Number(filters.length_mm)} OR length = "${Number(filters.length_mm)}")`);
 
   const body = { q, limit, filter: filter.length ? filter : undefined };
   const res = await fetch(`${MEILI_URL}/indexes/${MEILI_INDEX}/search`, {
@@ -129,6 +130,17 @@ async function meiliSearch({ q, filters, limit = 20 }) {
   return res.json();
 }
 
+
+async function aiExtractFilter(q) {
+  if (!AI_URL) return null;
+  const res = await fetch(`${AI_URL}/api/ai/extract`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query: q })
+  });
+  if (!res.ok) return null;
+  const j = await res.json();
+  return j?.filter || null;
+}
 function Badge({ label, value }) {
   if (value === undefined || value === null || value === "") return null;
   return (
@@ -157,10 +169,9 @@ export default function App() {
     category: "",
     thread: "",
     head: "",
-    length_mm: ""
-  });
-
-  const [isLoading, setIsLoading] = useState(false);
+    length_mm: p.length_mm != null
+                ? (typeof p.length_mm === "string" ? Number(p.length_mm) : p.length_mm)
+                : (p.length != null ? (typeof p.length === "string" ? Number(p.length) : p.length) : undefined), setIsLoading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [readyCount, setReadyCount] = useState(0);
   const [errorMsg, setErrorMsg] = useState("");
