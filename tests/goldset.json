@@ -1,0 +1,2714 @@
+[
+  {
+    "query": "M4 29mm hex screw",
+    "filters": {
+      "group": "14/19 CBI LPG  (41-311-53)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110511340",
+      "group": "14/19 CBI LPG  (41-311-53)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 8mm hex screw",
+    "filters": {
+      "group": "14/19 CBI LPG  (41-311-53)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111211500",
+      "group": "14/19 CBI LPG  (41-311-53)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "14/19 CBI LPG  (41-311-53)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "14/19 CBI LPG  (41-311-53)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "14/19 CBI LPG  (41-311-53)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "14/19 CBI LPG  (41-311-53)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 29mm hex screw",
+    "filters": {
+      "group": "14/19 CBI NG  (41-311-52)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110511340",
+      "group": "14/19 CBI NG  (41-311-52)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 8mm hex screw",
+    "filters": {
+      "group": "14/19 CBI NG  (41-311-52)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111211500",
+      "group": "14/19 CBI NG  (41-311-52)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "14/19 CBI NG  (41-311-52)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "14/19 CBI NG  (41-311-52)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "14/19 CBI NG  (41-311-52)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "14/19 CBI NG  (41-311-52)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 29mm hex screw",
+    "filters": {
+      "group": "15 CBI NG  (41-311-47)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110511340",
+      "group": "15 CBI NG  (41-311-47)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 8mm hex screw",
+    "filters": {
+      "group": "15 CBI NG  (41-311-47)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111211500",
+      "group": "15 CBI NG  (41-311-47)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "15 CBI NG  (41-311-47)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "15 CBI NG  (41-311-47)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "15 CBI NG  (41-311-47)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "15 CBI NG  (41-311-47)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "15 CBI NG  (41-311-47)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "15 CBI NG  (41-311-47)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M6 16mm hex screw",
+    "filters": {
+      "group": "15 SBI NG  (41-311-43)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311970",
+      "group": "15 SBI NG  (41-311-43)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 12mm pan screw",
+    "filters": {
+      "group": "15 SBI NG  (41-311-43)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29142013030",
+      "group": "15 SBI NG  (41-311-43)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 29mm hex screw",
+    "filters": {
+      "group": "19/24 CBI LPG  (41-311-55)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110511340",
+      "group": "19/24 CBI LPG  (41-311-55)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 8mm hex screw",
+    "filters": {
+      "group": "19/24 CBI LPG  (41-311-55)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111211500",
+      "group": "19/24 CBI LPG  (41-311-55)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "19/24 CBI LPG  (41-311-55)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "19/24 CBI LPG  (41-311-55)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "19/24 CBI LPG  (41-311-55)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "19/24 CBI LPG  (41-311-55)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 29mm hex screw",
+    "filters": {
+      "group": "19/24 CBI NG  (41-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110511340",
+      "group": "19/24 CBI NG  (41-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 8mm hex screw",
+    "filters": {
+      "group": "19/24 CBI NG  (41-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111211500",
+      "group": "19/24 CBI NG  (41-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "19/24 CBI NG  (41-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "19/24 CBI NG  (41-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "19/24 CBI NG  (41-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "19/24 CBI NG  (41-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 29mm hex screw",
+    "filters": {
+      "group": "230 RSF NG  (47-311-14)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110511340",
+      "group": "230 RSF NG  (47-311-14)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 29mm hex screw",
+    "filters": {
+      "group": "24 CBI NG  (41-311-48)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110511340",
+      "group": "24 CBI NG  (41-311-48)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 8mm hex screw",
+    "filters": {
+      "group": "24 CBI NG  (41-311-48)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111211500",
+      "group": "24 CBI NG  (41-311-48)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "24 CBI NG  (41-311-48)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "24 CBI NG  (41-311-48)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "24 CBI NG  (41-311-48)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "24 CBI NG  (41-311-48)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "24 CBI NG  (41-311-48)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "24 CBI NG  (41-311-48)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M6 16mm hex screw",
+    "filters": {
+      "group": "24 CDI BF NG  (47-311-29)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311970",
+      "group": "24 CDI BF NG  (47-311-29)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M6 16mm hex screw",
+    "filters": {
+      "group": "24 CDI OF LPG  (47-311-33)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311970",
+      "group": "24 CDI OF LPG  (47-311-33)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M6 16mm hex screw",
+    "filters": {
+      "group": "24 CDI OF NG  (47-311-32)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311970",
+      "group": "24 CDI OF NG  (47-311-32)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M6 16mm hex screw",
+    "filters": {
+      "group": "24 CDI RSF LPG  (47-311-31)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311970",
+      "group": "24 CDI RSF LPG  (47-311-31)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M6 16mm hex screw",
+    "filters": {
+      "group": "24 CDI RSF NG  (47-311-30)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311970",
+      "group": "24 CDI RSF NG  (47-311-30)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M6 16mm hex screw",
+    "filters": {
+      "group": "24 SBI RSF NG  (41-311-44)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311970",
+      "group": "24 SBI RSF NG  (41-311-44)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 12mm pan screw",
+    "filters": {
+      "group": "24 SBI RSF NG  (41-311-44)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29142013030",
+      "group": "24 SBI RSF NG  (41-311-44)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 30mm pozi screw",
+    "filters": {
+      "group": "24 SI II RSF NG  (47-311-65)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311660",
+      "group": "24 SI II RSF NG  (47-311-65)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "240 BF LPG   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "240 BF LPG   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "240 BF NG  (47-311-10)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "240 BF NG  (47-311-10)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "240 OF LPG   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "240 OF LPG   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "240 OF NG  (47-311-09)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "240 OF NG  (47-311-09)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "240 RSF LPG   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "240 RSF LPG   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "240 RSF NG  (47-311-12)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "240 RSF NG  (47-311-12)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "24i JUNIOR RSF LPG  (47-311-71)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "24i JUNIOR RSF LPG  (47-311-71)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 30mm pozi screw",
+    "filters": {
+      "group": "24i JUNIOR RSF LPG  (47-311-71)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311660",
+      "group": "24i JUNIOR RSF LPG  (47-311-71)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "24i JUNIOR RSF NG  (47-311-69)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "24i JUNIOR RSF NG  (47-311-69)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 30mm pozi screw",
+    "filters": {
+      "group": "24i JUNIOR RSF NG  (47-311-69)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311660",
+      "group": "24i JUNIOR RSF NG  (47-311-69)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 29mm hex screw",
+    "filters": {
+      "group": "24i RSF COMBI NG (NOV 2004)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110511340",
+      "group": "24i RSF COMBI NG (NOV 2004)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm hex screw",
+    "filters": {
+      "group": "24i RSF COMBI NG (NOV 2004)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110811180",
+      "group": "24i RSF COMBI NG (NOV 2004)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "24i RSF COMBI NG (NOV 2004)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "24i RSF COMBI NG (NOV 2004)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm pozi screw",
+    "filters": {
+      "group": "24i RSF COMBI NG (NOV 2004)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87161550450",
+      "group": "24i RSF COMBI NG (NOV 2004)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 29mm hex screw",
+    "filters": {
+      "group": "24i RSF COMBI NG (SEP 2001)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110511340",
+      "group": "24i RSF COMBI NG (SEP 2001)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm hex screw",
+    "filters": {
+      "group": "24i RSF COMBI NG (SEP 2001)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110811180",
+      "group": "24i RSF COMBI NG (SEP 2001)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "24i RSF COMBI NG (SEP 2001)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "24i RSF COMBI NG (SEP 2001)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm pozi screw",
+    "filters": {
+      "group": "24i RSF COMBI NG (SEP 2001)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87161550450",
+      "group": "24i RSF COMBI NG (SEP 2001)  (47-311-37)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 12mm pozi screw",
+    "filters": {
+      "group": "25 SI RSF COMBI LPG  (47-311-50)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87134010880",
+      "group": "25 SI RSF COMBI LPG  (47-311-50)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 28mm pozi screw",
+    "filters": {
+      "group": "25 SI RSF COMBI LPG  (47-311-50)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87134010890",
+      "group": "25 SI RSF COMBI LPG  (47-311-50)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 12mm pozi screw",
+    "filters": {
+      "group": "25 SI RSF COMBI NG  (47-311-49)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87134010880",
+      "group": "25 SI RSF COMBI NG  (47-311-49)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 28mm pozi screw",
+    "filters": {
+      "group": "25 SI RSF COMBI NG  (47-311-49)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87134010890",
+      "group": "25 SI RSF COMBI NG  (47-311-49)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M6 16mm hex screw",
+    "filters": {
+      "group": "26 CDI RSF NG  (47-311-41)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311970",
+      "group": "26 CDI RSF NG  (47-311-41)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M6 16mm hex screw",
+    "filters": {
+      "group": "26 CDI XTRA RSF LPG  (47-311-42)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311970",
+      "group": "26 CDI XTRA RSF LPG  (47-311-42)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M6 16mm hex screw",
+    "filters": {
+      "group": "26 CDI XTRA RSF NG  (47-311-41)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311970",
+      "group": "26 CDI XTRA RSF NG  (47-311-41)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M6 16mm hex screw",
+    "filters": {
+      "group": "28 CDI RSF LPG  (47-311-35)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311970",
+      "group": "28 CDI RSF LPG  (47-311-35)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M6 16mm hex screw",
+    "filters": {
+      "group": "28 CDI RSF NG  (47-311-34)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311970",
+      "group": "28 CDI RSF NG  (47-311-34)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 30mm pozi screw",
+    "filters": {
+      "group": "28 SI II RSF NG  (47-311-67)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311660",
+      "group": "28 SI II RSF NG  (47-311-67)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 12mm pozi screw",
+    "filters": {
+      "group": "28 SI RSF LPG  (47-311-52)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87134010880",
+      "group": "28 SI RSF LPG  (47-311-52)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 28mm pozi screw",
+    "filters": {
+      "group": "28 SI RSF LPG  (47-311-52)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87134010890",
+      "group": "28 SI RSF LPG  (47-311-52)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 12mm pozi screw",
+    "filters": {
+      "group": "28 SI RSF NG  (47-311-51)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87134010880",
+      "group": "28 SI RSF NG  (47-311-51)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 28mm pozi screw",
+    "filters": {
+      "group": "28 SI RSF NG  (47-311-51)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87134010890",
+      "group": "28 SI RSF NG  (47-311-51)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 8mm hex screw",
+    "filters": {
+      "group": "280 RSF LPG  (47-311-11)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111211500",
+      "group": "280 RSF LPG  (47-311-11)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "280 RSF LPG  (47-311-11)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "280 RSF LPG  (47-311-11)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M3 12mm pozi screw",
+    "filters": {
+      "group": "280 RSF LPG  (47-311-11)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29144110250",
+      "group": "280 RSF LPG  (47-311-11)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 8mm hex screw",
+    "filters": {
+      "group": "280 RSF NG  (47-311-11)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111211500",
+      "group": "280 RSF NG  (47-311-11)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "280 RSF NG  (47-311-11)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "280 RSF NG  (47-311-11)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M3 12mm pozi screw",
+    "filters": {
+      "group": "280 RSF NG  (47-311-11)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29144110250",
+      "group": "280 RSF NG  (47-311-11)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "28i JUNIOR RSF NG (FEB 2003)  (47-311-72)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "28i JUNIOR RSF NG (FEB 2003)  (47-311-72)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 30mm pozi screw",
+    "filters": {
+      "group": "28i JUNIOR RSF NG (FEB 2003)  (47-311-72)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311660",
+      "group": "28i JUNIOR RSF NG (FEB 2003)  (47-311-72)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "28i JUNIOR RSF NG (MAY 2003)  (47-311-70)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "28i JUNIOR RSF NG (MAY 2003)  (47-311-70)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 30mm pozi screw",
+    "filters": {
+      "group": "28i JUNIOR RSF NG (MAY 2003)  (47-311-70)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311660",
+      "group": "28i JUNIOR RSF NG (MAY 2003)  (47-311-70)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 29mm hex screw",
+    "filters": {
+      "group": "28i RSF NG  (47-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110511340",
+      "group": "28i RSF NG  (47-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm hex screw",
+    "filters": {
+      "group": "28i RSF NG  (47-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110811180",
+      "group": "28i RSF NG  (47-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "28i RSF NG  (47-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "28i RSF NG  (47-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm pozi screw",
+    "filters": {
+      "group": "28i RSF NG  (47-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87161550450",
+      "group": "28i RSF NG  (47-311-54)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M6 16mm hex screw",
+    "filters": {
+      "group": "35 CDI II RSF LPG  (47-311-59)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311970",
+      "group": "35 CDI II RSF LPG  (47-311-59)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pozi screw",
+    "filters": {
+      "group": "35 CDI II RSF LPG  (47-311-59)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511180",
+      "group": "35 CDI II RSF LPG  (47-311-59)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M6 16mm hex screw",
+    "filters": {
+      "group": "35 CDI II RSF NG  (47-311-58)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311970",
+      "group": "35 CDI II RSF NG  (47-311-58)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pozi screw",
+    "filters": {
+      "group": "35 CDI II RSF NG  (47-311-58)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511180",
+      "group": "35 CDI II RSF NG  (47-311-58)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm hex screw",
+    "filters": {
+      "group": "35 CDI RSF LPG  (47-311-40)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110811180",
+      "group": "35 CDI RSF LPG  (47-311-40)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 8mm hex screw",
+    "filters": {
+      "group": "35 CDI RSF LPG  (47-311-40)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111211500",
+      "group": "35 CDI RSF LPG  (47-311-40)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "35 CDI RSF LPG  (47-311-40)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "35 CDI RSF LPG  (47-311-40)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 8mm pozi screw",
+    "filters": {
+      "group": "35 CDI RSF LPG  (47-311-40)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29144112560",
+      "group": "35 CDI RSF LPG  (47-311-40)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm hex screw",
+    "filters": {
+      "group": "35 CDI RSF NG  (47-311-39)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110811180",
+      "group": "35 CDI RSF NG  (47-311-39)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 8mm hex screw",
+    "filters": {
+      "group": "35 CDI RSF NG  (47-311-39)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111211500",
+      "group": "35 CDI RSF NG  (47-311-39)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "35 CDI RSF NG  (47-311-39)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "35 CDI RSF NG  (47-311-39)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 8mm pozi screw",
+    "filters": {
+      "group": "35 CDI RSF NG  (47-311-39)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29144112560",
+      "group": "35 CDI RSF NG  (47-311-39)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "350 RSF LPG (FUR)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "350 RSF LPG (FUR)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "350 RSF LPG (FUR)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "350 RSF LPG (FUR)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M3 8mm pozi screw",
+    "filters": {
+      "group": "350 RSF LPG (FUR)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29144110230",
+      "group": "350 RSF LPG (FUR)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M3 12mm pozi screw",
+    "filters": {
+      "group": "350 RSF LPG (FUR)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29144110250",
+      "group": "350 RSF LPG (FUR)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "350 RSF NG (FUR)  (47-311-13)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "350 RSF NG (FUR)  (47-311-13)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "350 RSF NG (FUR)  (47-311-13)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "350 RSF NG (FUR)  (47-311-13)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M3 8mm pozi screw",
+    "filters": {
+      "group": "350 RSF NG (FUR)  (47-311-13)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29144110230",
+      "group": "350 RSF NG (FUR)  (47-311-13)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M3 12mm pozi screw",
+    "filters": {
+      "group": "350 RSF NG (FUR)  (47-311-13)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29144110250",
+      "group": "350 RSF NG (FUR)  (47-311-13)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "9.24 ELECTRONIC TSW & MK2 BF  (47-311-05)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "9.24 ELECTRONIC TSW & MK2 BF  (47-311-05)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm slot screw",
+    "filters": {
+      "group": "9.24 ELECTRONIC TSW & MK2 OF  (47-311-04)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29101011520",
+      "group": "9.24 ELECTRONIC TSW & MK2 OF  (47-311-04)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "9.24 ELECTRONIC TSW & MK2 OF  (47-311-04)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "9.24 ELECTRONIC TSW & MK2 OF  (47-311-04)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm slot screw",
+    "filters": {
+      "group": "9.24 ELECTRONIC TSW & MK2 RSF  (47-311-06)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29101011520",
+      "group": "9.24 ELECTRONIC TSW & MK2 RSF  (47-311-06)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "9.24 ELECTRONIC TSW & MK2 RSF  (47-311-06)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "9.24 ELECTRONIC TSW & MK2 RSF  (47-311-06)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 200mm slot screw",
+    "filters": {
+      "group": "9.24 ELECTRONIC TSW & MK2 RSF  (47-311-06)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87161550140",
+      "group": "9.24 ELECTRONIC TSW & MK2 RSF  (47-311-06)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm slot screw",
+    "filters": {
+      "group": "9.24 ELECTRONIC TSW & MK2 RSFE  (47-311-07)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29100901580",
+      "group": "9.24 ELECTRONIC TSW & MK2 RSFE  (47-311-07)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm slot screw",
+    "filters": {
+      "group": "9.24 ELECTRONIC TSW & MK2 RSFE  (47-311-07)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29101011520",
+      "group": "9.24 ELECTRONIC TSW & MK2 RSFE  (47-311-07)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 10mm hex screw",
+    "filters": {
+      "group": "9.24 ELECTRONIC TSW & MK2 RSFE  (47-311-07)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311520",
+      "group": "9.24 ELECTRONIC TSW & MK2 RSFE  (47-311-07)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 200mm slot screw",
+    "filters": {
+      "group": "9.24 ELECTRONIC TSW & MK2 RSFE  (47-311-07)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87161550140",
+      "group": "9.24 ELECTRONIC TSW & MK2 RSFE  (47-311-07)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 29mm hex screw",
+    "filters": {
+      "group": "9/14 CBI LPG  (41-311-51)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110511340",
+      "group": "9/14 CBI LPG  (41-311-51)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 8mm hex screw",
+    "filters": {
+      "group": "9/14 CBI LPG  (41-311-51)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111211500",
+      "group": "9/14 CBI LPG  (41-311-51)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "9/14 CBI LPG  (41-311-51)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "9/14 CBI LPG  (41-311-51)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "9/14 CBI LPG  (41-311-51)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "9/14 CBI LPG  (41-311-51)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 29mm hex screw",
+    "filters": {
+      "group": "9/14 CBI NG  (41-311-50)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110511340",
+      "group": "9/14 CBI NG  (41-311-50)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 8mm hex screw",
+    "filters": {
+      "group": "9/14 CBI NG  (41-311-50)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111211500",
+      "group": "9/14 CBI NG  (41-311-50)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "9/14 CBI NG  (41-311-50)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "9/14 CBI NG  (41-311-50)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "9/14 CBI NG  (41-311-50)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "9/14 CBI NG  (41-311-50)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M6 16mm slot screw",
+    "filters": {
+      "group": "BOILERHOUSE 12/14,15/19,20/25",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29100911970",
+      "group": "BOILERHOUSE 12/14,15/19,20/25",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 12mm pan screw",
+    "filters": {
+      "group": "BOSCH W1359KV1B31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87434010020",
+      "group": "BOSCH W1359KV1B31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 12mm pan screw",
+    "filters": {
+      "group": "BOSCH W135KV1B31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87434010020",
+      "group": "BOSCH W135KV1B31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 12mm pan screw",
+    "filters": {
+      "group": "BOSCH W135KV1P31S0595T1",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87434010020",
+      "group": "BOSCH W135KV1P31S0595T1",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 12mm pan screw",
+    "filters": {
+      "group": "BOSCH W2751KV1B31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87434010020",
+      "group": "BOSCH W2751KV1B31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 12mm pan screw",
+    "filters": {
+      "group": "BOSCH W2751KV1P31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87434010020",
+      "group": "BOSCH W2751KV1P31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 12mm pan screw",
+    "filters": {
+      "group": "BOSCH W3501KV1B31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87434010020",
+      "group": "BOSCH W3501KV1B31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 12mm pan screw",
+    "filters": {
+      "group": "BOSCH W3501KV1P31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87434010020",
+      "group": "BOSCH W3501KV1P31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 12mm pan screw",
+    "filters": {
+      "group": "BOSCH W4001KV1B31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87434010020",
+      "group": "BOSCH W4001KV1B31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 12mm pan screw",
+    "filters": {
+      "group": "BOSCH W4001KV1P31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87434010020",
+      "group": "BOSCH W4001KV1P31S0595",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 12mm pozi screw",
+    "filters": {
+      "group": "BRITISH GAS C1-FSN-GB NG COMBI  (47-311-53)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87134010880",
+      "group": "BRITISH GAS C1-FSN-GB NG COMBI  (47-311-53)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 28mm pozi screw",
+    "filters": {
+      "group": "BRITISH GAS C1-FSN-GB NG COMBI  (47-311-53)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87134010890",
+      "group": "BRITISH GAS C1-FSN-GB NG COMBI  (47-311-53)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 12mm pan screw",
+    "filters": {
+      "group": "BRITISH GAS JETATHERM WH1-FXN-GBNATGASRSF",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87434010020",
+      "group": "BRITISH GAS JETATHERM WH1-FXN-GBNATGASRSF",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 30mm pozi screw",
+    "filters": {
+      "group": "BRITISH GAS RD628 RSF  (47-108-14)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311660",
+      "group": "BRITISH GAS RD628 RSF  (47-108-14)   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 150/200",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110611260",
+      "group": "CAM 5 150/200",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M8 25mm hex screw",
+    "filters": {
+      "group": "CAM 5 150/200",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110612440",
+      "group": "CAM 5 150/200",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pozi screw",
+    "filters": {
+      "group": "CAM 5 150/200",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311180",
+      "group": "CAM 5 150/200",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 150/200",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 150/200",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pan screw",
+    "filters": {
+      "group": "CAM 5 150/200",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29142013010",
+      "group": "CAM 5 150/200",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 200/240",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110611260",
+      "group": "CAM 5 200/240",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M8 25mm hex screw",
+    "filters": {
+      "group": "CAM 5 200/240",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110612440",
+      "group": "CAM 5 200/240",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pozi screw",
+    "filters": {
+      "group": "CAM 5 200/240",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311180",
+      "group": "CAM 5 200/240",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 200/240",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 200/240",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pan screw",
+    "filters": {
+      "group": "CAM 5 200/240",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29142013010",
+      "group": "CAM 5 200/240",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M8 25mm hex screw",
+    "filters": {
+      "group": "CAM 5 40/65 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110612440",
+      "group": "CAM 5 40/65 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 40/65 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "CAM 5 40/65 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pozi screw",
+    "filters": {
+      "group": "CAM 5 40/65 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311180",
+      "group": "CAM 5 40/65 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 40/65 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 40/65 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 40/65 KITCHEN OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311200",
+      "group": "CAM 5 40/65 KITCHEN OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pan screw",
+    "filters": {
+      "group": "CAM 5 40/65 KITCHEN OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29142013010",
+      "group": "CAM 5 40/65 KITCHEN OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 40/65 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 40/65 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pan screw",
+    "filters": {
+      "group": "CAM 5 40/65 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29142013010",
+      "group": "CAM 5 40/65 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 40/65 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110611260",
+      "group": "CAM 5 40/65 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pozi screw",
+    "filters": {
+      "group": "CAM 5 40/65 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311180",
+      "group": "CAM 5 40/65 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 40/65 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 40/65 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pan screw",
+    "filters": {
+      "group": "CAM 5 40/65 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29142013010",
+      "group": "CAM 5 40/65 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 65/90 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110611260",
+      "group": "CAM 5 65/90 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M8 25mm hex screw",
+    "filters": {
+      "group": "CAM 5 65/90 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110612440",
+      "group": "CAM 5 65/90 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 65/90 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "CAM 5 65/90 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 65/90 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 65/90 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pozi screw",
+    "filters": {
+      "group": "CAM 5 65/90 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311180",
+      "group": "CAM 5 65/90 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 65/90 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 65/90 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pan screw",
+    "filters": {
+      "group": "CAM 5 65/90 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29142013010",
+      "group": "CAM 5 65/90 EXTERNAL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 65/90 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110611260",
+      "group": "CAM 5 65/90 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pozi screw",
+    "filters": {
+      "group": "CAM 5 65/90 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311180",
+      "group": "CAM 5 65/90 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 65/90 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 65/90 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pan screw",
+    "filters": {
+      "group": "CAM 5 65/90 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29142013010",
+      "group": "CAM 5 65/90 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 65/90 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110611260",
+      "group": "CAM 5 65/90 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pozi screw",
+    "filters": {
+      "group": "CAM 5 65/90 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311180",
+      "group": "CAM 5 65/90 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 65/90 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 65/90 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pan screw",
+    "filters": {
+      "group": "CAM 5 65/90 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29142013010",
+      "group": "CAM 5 65/90 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 95/130   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311200",
+      "group": "CAM 5 95/130   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 95/130   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 95/130   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pan screw",
+    "filters": {
+      "group": "CAM 5 95/130   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29142013010",
+      "group": "CAM 5 95/130   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 95/130 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110611260",
+      "group": "CAM 5 95/130 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pozi screw",
+    "filters": {
+      "group": "CAM 5 95/130 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311180",
+      "group": "CAM 5 95/130 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 95/130 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 95/130 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pan screw",
+    "filters": {
+      "group": "CAM 5 95/130 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29142013010",
+      "group": "CAM 5 95/130 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 95/130 UTILITY   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 95/130 UTILITY   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 95/130 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110611260",
+      "group": "CAM 5 95/130 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pozi screw",
+    "filters": {
+      "group": "CAM 5 95/130 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311180",
+      "group": "CAM 5 95/130 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 95/130 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 95/130 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pan screw",
+    "filters": {
+      "group": "CAM 5 95/130 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29142013010",
+      "group": "CAM 5 95/130 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M8 25mm hex screw",
+    "filters": {
+      "group": "CAM 5 COMBI 55",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110612440",
+      "group": "CAM 5 COMBI 55",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 COMBI 55",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "CAM 5 COMBI 55",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 COMBI 55",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 COMBI 55",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 COMBI 70",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110611260",
+      "group": "CAM 5 COMBI 70",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M8 25mm hex screw",
+    "filters": {
+      "group": "CAM 5 COMBI 70",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110612440",
+      "group": "CAM 5 COMBI 70",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 COMBI 70",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "CAM 5 COMBI 70",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 COMBI 70",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 COMBI 70",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 COMBI 90",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110611260",
+      "group": "CAM 5 COMBI 90",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M8 25mm hex screw",
+    "filters": {
+      "group": "CAM 5 COMBI 90",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110612440",
+      "group": "CAM 5 COMBI 90",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 COMBI 90",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "CAM 5 COMBI 90",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 COMBI 90",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 COMBI 90",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 COMBI 90 EXTERNAL",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110611260",
+      "group": "CAM 5 COMBI 90 EXTERNAL",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M8 25mm hex screw",
+    "filters": {
+      "group": "CAM 5 COMBI 90 EXTERNAL",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110612440",
+      "group": "CAM 5 COMBI 90 EXTERNAL",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm hex screw",
+    "filters": {
+      "group": "CAM 5 COMBI 90 EXTERNAL",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29111311580",
+      "group": "CAM 5 COMBI 90 EXTERNAL",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 COMBI 90 EXTERNAL",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 COMBI 90 EXTERNAL",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 6mm pozi screw",
+    "filters": {
+      "group": "CAM 5 WH 50/70",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29105011160",
+      "group": "CAM 5 WH 50/70",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M8 25mm hex screw",
+    "filters": {
+      "group": "CAM 5 WH 50/70",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110612440",
+      "group": "CAM 5 WH 50/70",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 WH 50/70",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011260",
+      "group": "CAM 5 WH 50/70",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 WH 50/70",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311200",
+      "group": "CAM 5 WH 50/70",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 25mm slot screw",
+    "filters": {
+      "group": "CAM 5 WH 50/70",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87161094240",
+      "group": "CAM 5 WH 50/70",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M8 25mm hex screw",
+    "filters": {
+      "group": "CAM 5 WH 50/70   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29110612440",
+      "group": "CAM 5 WH 50/70   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 6mm pozi screw",
+    "filters": {
+      "group": "CAM 5 WH 50/70   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011160",
+      "group": "CAM 5 WH 50/70   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 WH 50/70   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 WH 50/70   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 WH 50/70   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011260",
+      "group": "CAM 5 WH 50/70   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 16mm pozi screw",
+    "filters": {
+      "group": "CAM 5 WH 50/70   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29124511580",
+      "group": "CAM 5 WH 50/70   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M5 25mm slot screw",
+    "filters": {
+      "group": "CAM 5 WH 50/70   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "87161094240",
+      "group": "CAM 5 WH 50/70   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAMRAY 5 65/90A KITCHEN OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123311200",
+      "group": "CAMRAY 5 65/90A KITCHEN OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 8mm pan screw",
+    "filters": {
+      "group": "CAMRAY 5 65/90A KITCHEN OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29142013010",
+      "group": "CAMRAY 5 65/90A KITCHEN OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 150/200",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 150/200",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 200/240",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 200/240",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 40/65 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 40/65 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 40/65 UTILITY OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 40/65 UTILITY OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 40/65 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 40/65 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 65/90 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 65/90 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 65/90 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 65/90 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 95/130 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 95/130 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 95/130 UTILITY   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 95/130 UTILITY   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 95/130 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 95/130 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 COMBI 70",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 COMBI 70",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 COMBI 90",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 COMBI 90",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 COMBI 90 EXTERNAL",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 COMBI 90 EXTERNAL",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAMRAY 5 65/90A UTILITY OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAMRAY 5 65/90A UTILITY OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  }
+]

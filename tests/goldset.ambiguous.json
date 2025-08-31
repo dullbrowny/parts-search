@@ -1,0 +1,170 @@
+[
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 150/200",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 150/200",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 200/240",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 200/240",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 40/65 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 40/65 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 40/65 UTILITY OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 40/65 UTILITY OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 40/65 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 40/65 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 65/90 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 65/90 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 65/90 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 65/90 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 95/130 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 95/130 SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 95/130 UTILITY   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 95/130 UTILITY   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 95/130 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 95/130 UTILITY SYSTEM   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 COMBI 70",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 COMBI 70",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 COMBI 90",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 COMBI 90",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAM 5 COMBI 90 EXTERNAL",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAM 5 COMBI 90 EXTERNAL",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  },
+  {
+    "query": "M4 10mm pozi screw",
+    "filters": {
+      "group": "CAMRAY 5 65/90A UTILITY OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    },
+    "expected": {
+      "model": "29123011200",
+      "group": "CAMRAY 5 65/90A UTILITY OIL   (Has Manual)",
+      "category": "BOLTS, NUTS & SCREWS"
+    }
+  }
+]

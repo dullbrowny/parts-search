@@ -1,0 +1,15 @@
+version: "3.8"
+services:
+  meilisearch:
+    image: getmeili/meilisearch:v1.9
+    container_name: meili-parts
+    restart: unless-stopped
+    ports:
+      - "7700:7700"
+    environment:
+      MEILI_NO_ANALYTICS: "true"
+      MEILI_ENV: "development"
+      MEILI_MASTER_KEY: "${MEILI_MASTER_KEY:-dev_master_key_please_change}"
+    volumes:
+      - ./meili-data:/meili_data
+

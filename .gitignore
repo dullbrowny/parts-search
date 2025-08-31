@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.playwright/
+test-results/
+coverage/
+.vscode/
+.DS_Store
+.env
+.env.*
+!.env.example
+!.env.local.example

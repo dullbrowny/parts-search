@@ -1,0 +1,177 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import process from 'node:process';
+import http from 'node:http';
+import https from 'node:https';
+
+const MEILI_URL   = process.env.MEILI_URL   || 'http://127.0.0.1:7700';
+const MEILI_KEY   = process.env.MEILI_KEY   || 'dev_master_key_please_change';
+const MEILI_INDEX = process.env.MEILI_INDEX || 'parts';
+
+function canonHead(s='') {
+  const t = s.toLowerCase();
+  const map = {
+    hex: ['hex','hexagon','hexagonal','allen','socket cap','cap screw'],
+    pozi: ['pozi','pozidriv','pzd'],
+    slot: ['slot','slotted','flat'],
+    pan: ['pan','panhead','button'],
+    countersunk: ['countersunk','csk','cs'],
+    torx: ['torx','tx'],
+  };
+  for (const [canon, arr] of Object.entries(map)) {
+    if (arr.some(w => t.includes(w))) return canon;
+  }
+  return undefined;
+}
+
+function parseFieldsFromText(s='') {
+  const t = s.toLowerCase();
+  const thread = (t.match(/\bm\s*(\d{1,2})\b/) || [])[1];
+  const threadF = thread ? `M${thread}` : undefined;
+  const lenStr = (t.match(/\b(\d{1,3})\s*mm\b/) || [])[1];
+  const length_mm = lenStr ? Number(lenStr) : undefined;
+  const head = canonHead(t) || (t.includes('hexagon') ? 'hex' : undefined);
+  return { thread: threadF, length_mm, head };
+}
+
+function flattenWorcester(json) {
+  const out = [];
+  const root = json.WORCESTER || json.worcester;
+  if (!root || typeof root !== 'object') return out;
+  for (const groupName of Object.keys(root)) {
+    const groupObj = root[groupName];
+    if (!groupObj || typeof groupObj !== 'object') continue;
+    for (const category of Object.keys(groupObj)) {
+      const arr = groupObj[category];
+      if (Array.isArray(arr)) {
+        for (const item of arr) {
+          const name = item.name || "";
+          const modelMatch = name.match(/-\s*([A-Z0-9-]+)/i);
+          const model = modelMatch ? modelMatch[1] : undefined;
+          const text = item.item || item.description || "";
+          const parsed = parseFieldsFromText([name, text, category, model].join(' '));
+          out.push({
+            id: `${groupName}::${category}::${model||name}`,
+            model,
+            name,
+            item_text: text,
+            group: groupName,
+            category,
+            ...parsed,
+          });
+        }
+      }
+    }
+  }
+  return out;
+}
+
+async function readJSON(fp) {
+  const raw = fs.readFileSync(fp, 'utf-8');
+  const parsed = JSON.parse(raw);
+  if (Array.isArray(parsed)) return parsed;
+  const alt = parsed.items || parsed.data || [];
+  if (Array.isArray(alt) && alt.length) return alt;
+  const flat = flattenWorcester(parsed);
+  if (flat.length) return flat;
+  throw new Error('Unsupported JSON shape: expected array or WORCESTER root');
+}
+
+function urlJoin(...parts){ return parts.map(p => String(p).replace(/\/+$/,'')).join('').replace(/(?<!:)\/{2,}/g,'/'); }
+
+async function meili(pathname, { method='GET', headers={}, body } = {}) {
+  const url = new URL(urlJoin(MEILI_URL, pathname));
+  const isHttps = url.protocol === 'https:';
+  const lib = isHttps ? https : http;
+  const payload = typeof body === 'string' ? body : (body ? JSON.stringify(body) : null);
+  const allHeaders = {
+    'Content-Type':'application/json',
+    'Authorization': `Bearer ${MEILI_KEY}`,
+    ...headers
+  };
+  return await new Promise((resolve, reject) => {
+    const req = lib.request(url, { method, headers: allHeaders }, (res) => {
+      let chunks = [];
+      res.on('data', d => chunks.push(d));
+      res.on('end', () => {
+        const txt = Buffer.concat(chunks).toString('utf-8');
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          try { resolve(txt ? JSON.parse(txt) : {}); } catch { resolve({}); }
+        } else {
+          reject(new Error(`HTTP ${res.statusCode} ${url} -> ${txt}`));
+        }
+      });
+    });
+    req.on('error', reject);
+    if (payload) req.write(payload);
+    req.end();
+  });
+}
+
+async function ensureIndex(uid, primaryKey='id') {
+  try { await meili(`/indexes/${encodeURIComponent(uid)}`); return; } catch {}
+  await meili(`/indexes`, { method:'POST', body: { uid, primaryKey }});
+}
+
+async function waitTask(id, timeoutMs=600000, intervalMs=250) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    const t = await meili(`/tasks/${id}`);
+    if (t.status === 'succeeded') return t;
+    if (t.status === 'failed' || t.status === 'canceled') throw new Error(`Task ${id} ${t.status}: ${t.error?.message||''}`);
+    await new Promise(r=>setTimeout(r, intervalMs));
+  }
+  throw new Error(`Task ${id} timed out`);
+}
+
+function getTaskId(resp) {
+  for (const k of ['taskUid','taskId','uid','id']) if (resp && typeof resp[k] === 'number') return resp[k];
+  if (typeof resp === 'number') return resp;
+  throw new Error(`Cannot find task id in response: ${JSON.stringify(resp)}`);
+}
+
+async function upsertSettings(uid) {
+  const settings = {
+    filterableAttributes: ["thread","head","length_mm","group","category"],
+    sortableAttributes: ["length_mm","thread","head","group","category"],
+    searchableAttributes: ["model","name","item_text","category","group"],
+    displayedAttributes: ["model","name","item_text","group","category","thread","head","length_mm"],
+    synonyms: {
+      hex: ["hexagon","hexagonal","allen","socket cap","cap screw"],
+      pozi: ["pozidriv","pzd"],
+      slot: ["slotted","flat"],
+      pan: ["panhead","button"],
+      countersunk: ["csk","cs"],
+      torx: ["tx"]
+    }
+  };
+  const resp = await meili(`/indexes/${encodeURIComponent(uid)}/settings`, { method:'PATCH', body: settings });
+  const taskId = getTaskId(resp);
+  await waitTask(taskId);
+}
+
+async function addDocuments(uid, docs, batchSize=2000) {
+  for (let i=0; i<docs.length; i+=batchSize) {
+    const chunk = docs.slice(i, i+batchSize);
+    const resp = await meili(`/indexes/${encodeURIComponent(uid)}/documents`, { method:'POST', body: chunk });
+    const taskId = getTaskId(resp);
+    await waitTask(taskId);
+    process.stdout.write(`Indexed ${Math.min(i+chunk.length, docs.length)} / ${docs.length}\r`);
+  }
+  process.stdout.write("\n");
+}
+
+async function main() {
+  const fp = process.argv[2];
+  if (!fp) { console.error("Usage: node scripts/index-meili.mjs <path-to-json>"); process.exit(1); }
+  const filePath = path.resolve(fp);
+  console.log(`Reading ${filePath}`);
+  const docs = await readJSON(filePath);
+  console.log(`Parsed ${docs.length} docs. Ensuring index ${MEILI_INDEX} at ${MEILI_URL}`);
+  await ensureIndex(MEILI_INDEX, 'id');
+  await upsertSettings(MEILI_INDEX);
+  await addDocuments(MEILI_INDEX, docs);
+  console.log("Done.");
+}
+main().catch((e)=>{ console.error(e); process.exit(1); });

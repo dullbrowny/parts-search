@@ -1,0 +1,382 @@
+{
+  "summary": {
+    "count": 31,
+    "top1": 0.0967741935483871,
+    "top3": 1,
+    "mrr": 0.4731182795698925
+  },
+  "cases": [
+    {
+      "name": "M4 x 10 pozi | CAM 5 150/200 / BOLTS, NUTS & SCREWS -> 29123011200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123011200",
+      "rank": 3,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 150/200 / BOLTS, NUTS & SCREWS -> 29123311200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123311200",
+      "rank": 2,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 200/240 / BOLTS, NUTS & SCREWS -> 29123011200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123011200",
+      "rank": 3,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 200/240 / BOLTS, NUTS & SCREWS -> 29123311200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123311200",
+      "rank": 2,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 40/65 SYSTEM   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123011200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123011200",
+      "rank": 3,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 40/65 SYSTEM   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123311200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123311200",
+      "rank": 2,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 40/65 UTILITY OIL   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123011200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123011200",
+      "rank": 3,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 40/65 UTILITY OIL   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123311200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123311200",
+      "rank": 2,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 40/65 UTILITY SYSTEM   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123011200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123011200",
+      "rank": 3,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 40/65 UTILITY SYSTEM   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123311200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123311200",
+      "rank": 2,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 65/90 SYSTEM   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123011200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123011200",
+      "rank": 3,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 65/90 SYSTEM   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123311200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123311200",
+      "rank": 2,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 65/90 UTILITY SYSTEM   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123011200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123011200",
+      "rank": 3,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 65/90 UTILITY SYSTEM   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123311200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123311200",
+      "rank": 2,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 95/130 SYSTEM   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123011200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123011200",
+      "rank": 3,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 95/130 SYSTEM   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123311200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123311200",
+      "rank": 2,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 95/130 UTILITY   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123011200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123011200",
+      "rank": 3,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 95/130 UTILITY   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123311200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123311200",
+      "rank": 2,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 95/130 UTILITY SYSTEM   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123011200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123011200",
+      "rank": 3,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 95/130 UTILITY SYSTEM   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123311200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123311200",
+      "rank": 2,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 COMBI 70 / BOLTS, NUTS & SCREWS -> 29123011200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123011200",
+      "rank": 3,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 COMBI 70 / BOLTS, NUTS & SCREWS -> 29123051200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123051200",
+      "rank": 1,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 COMBI 70 / BOLTS, NUTS & SCREWS -> 29123311200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123311200",
+      "rank": 2,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 COMBI 90 / BOLTS, NUTS & SCREWS -> 29123011200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123011200",
+      "rank": 3,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 COMBI 90 / BOLTS, NUTS & SCREWS -> 29123051200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123051200",
+      "rank": 1,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 COMBI 90 / BOLTS, NUTS & SCREWS -> 29123311200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123311200",
+      "rank": 2,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 COMBI 90 EXTERNAL / BOLTS, NUTS & SCREWS -> 29123011200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123011200",
+      "rank": 3,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 COMBI 90 EXTERNAL / BOLTS, NUTS & SCREWS -> 29123051200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123051200",
+      "rank": 1,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAM 5 COMBI 90 EXTERNAL / BOLTS, NUTS & SCREWS -> 29123311200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123311200",
+      "rank": 2,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAMRAY 5 65/90A UTILITY OIL   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123011200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123011200",
+      "rank": 3,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    },
+    {
+      "name": "M4 x 10 pozi | CAMRAY 5 65/90A UTILITY OIL   (Has Manual) / BOLTS, NUTS & SCREWS -> 29123311200",
+      "query": "M4 x 10mm pozi screw",
+      "filters": {},
+      "expected": "29123311200",
+      "rank": 2,
+      "observedTop": [
+        "29123051200",
+        "29123311200",
+        "29123011200"
+      ]
+    }
+  ]
+}

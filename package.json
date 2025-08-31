@@ -1,0 +1,31 @@
+{
+  "name": "parts-search-starter",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "goldset:gen": "node scripts/generate-goldset.mjs ./data/WORCESTER_structured_data_ranga.json",
+    "eval:run": "node scripts/evaluate-goldset.mjs tests/goldset.strict.json ./data/WORCESTER_structured_data_ranga.json",
+    "test:ui": "playwright test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "node-fetch": "^3.3.2",
+    "openai": "^5.16.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@tailwindcss/postcss": "latest",
+    "@vitejs/plugin-react": "^4.3.1",
+    "meilisearch": "^0.52.0",
+    "tailwindcss": "latest",
+    "vite": "^5.3.1"
+  }
+}

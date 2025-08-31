@@ -1,0 +1,385 @@
+import React, { useEffect, useMemo, useRef, useState } from "react";
+
+/**
+ * Parts Search – Demo-polished App (Phase 1)
+ * - Large file friendly (progress + worker)
+ * - WORCESTER schema flattener
+ * - Filters: thread, head, length
+ * - Exact-only toggle
+ * - Highlights, examples, debounced input, keyboard nav
+ */
+
+/** Utils */
+const debounce = (fn, ms = 150) => {
+  let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+};
+
+function toWords(s) {
+  return (s || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function normalizeQuery(q) {
+  let t = (q || "").toLowerCase();
+  t = t.replace(/-/g, " ");
+  t = t.replace(/\bhexagonal?\b/g, "hex");
+  t = t.replace(/\bslotted\b/g, "slot");
+  t = t.replace(/\bpozidriv\b/g, "pozi");
+  t = t.replace(/\bcsk\b/g, "countersunk");
+  t = t.replace(/\bx\b/g, " x ");
+  const threadMatch = t.match(/\bm\d+\b/);
+  const thread = threadMatch ? threadMatch[0].toUpperCase() : undefined;
+  const lengthMatch = t.match(/\b(\d+)\s*mm\b/);
+  const length_mm = lengthMatch ? Number(lengthMatch[1]) : undefined;
+  const headMatch = t.match(/\b(hex|pozi|pan|slot|countersunk|button|cap|allen|torx)\b/);
+  const head = headMatch ? headMatch[0] : undefined;
+  const tokens = toWords(t);
+  return { raw: q, tokens, thread, length_mm, head };
+}
+
+function parseFieldsFromText(s) {
+  const t = (s || "").toLowerCase();
+  const thread = (t.match(/\bm\d+\b/) || [])[0]?.toUpperCase();
+  const lengthStr = (t.match(/\b(\d+)\s*mm\b/) || [])[1];
+  const length_mm = lengthStr ? Number(lengthStr) : undefined;
+  const headRaw = (t.match(/\b(hex|hexagon|pozi|pan|slot|slotted|countersunk|button|cap|allen|torx)\b/) || [])[1];
+  const head = headRaw === "hexagon" ? "hex" : headRaw;
+  return { thread, length_mm, head };
+}
+
+function enrichRecord(rec) {
+  const item_text = rec.item_text || rec.item || rec.description || rec.name || "";
+  const name = rec.name || item_text || "";
+  const category = rec.category || rec.Category || rec.group || rec.__category || "";
+  const model = rec.model || rec.Model || rec.code || rec.id || "";
+  const parsed = parseFieldsFromText([name, item_text, category, model].join(" "));
+  return {
+    ...rec,
+    __parsed: {
+      item_text,
+      name,
+      category,
+      model,
+      ...parsed,
+      words: toWords([name, item_text, category, model].join(" ")),
+    },
+  };
+}
+
+function scoreRecord(rec, nq, filters, exactOnly) {
+  const p = rec.__parsed || {};
+  let s = 0;
+  // Filter gating
+  if (filters.thread && p.thread !== filters.thread) return -Infinity;
+  if (filters.head && p.head !== filters.head) return -Infinity;
+  if (filters.length_mm && p.length_mm !== Number(filters.length_mm)) return -Infinity;
+
+  // Exact weights
+  if (nq.thread && p.thread === nq.thread) s += 10;
+  if (nq.length_mm && p.length_mm === nq.length_mm) s += 8;
+  if (nq.head && p.head === nq.head) s += 6;
+
+  if (!exactOnly) {
+    const set = new Set(p.words || []);
+    for (const tok of nq.tokens || []) if (set.has(tok)) s += 1;
+    const txt = (p.item_text || "").toLowerCase();
+    const q = (nq.raw || "").toLowerCase();
+    if (/\bscrew|bolt|fastener\b/.test(txt) && /\bscrew|bolt\b/.test(q)) s += 2;
+  }
+  return s;
+}
+
+function highlight(text, tokens) {
+  if (!text) return null;
+  if (!tokens || tokens.length === 0) return text;
+  const safe = tokens.filter(Boolean).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (safe.length === 0) return text;
+  const re = new RegExp(`(${safe.join("|")})`, "gi");
+  const parts = String(text).split(re);
+  return parts.map((p, i) => re.test(p) ? <mark key={i} className="bg-yellow-300/40 px-0.5 rounded">{p}</mark> : <span key={i}>{p}</span>);
+}
+
+function formatBadge(label, value) {
+  if (!value && value !== 0) return null;
+  return (
+    <span className="inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium mr-1">
+      <span className="opacity-70 mr-1">{label}:</span>
+      <span className="font-semibold">{String(value)}</span>
+    </span>
+  );
+}
+
+async function readFileWithProgress(file, onProgress) {
+  if (file.stream) {
+    const reader = file.stream().getReader();
+    const decoder = new TextDecoder();
+    let received = 0; let chunks = [];
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      received += value.byteLength;
+      chunks.push(decoder.decode(value, { stream: true }));
+      if (onProgress) onProgress(Math.round((received / file.size) * 100));
+    }
+    chunks.push(decoder.decode());
+    return chunks.join("");
+  }
+  return await new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onprogress = (e) => {
+      if (e.lengthComputable && onProgress) onProgress(Math.round((e.loaded / e.total) * 100));
+    };
+    fr.onload = () => resolve(String(fr.result || ""));
+    fr.onerror = (e) => reject(e);
+    fr.readAsText(file);
+  });
+}
+
+function makeJSONWorker() {
+  const code = `self.onmessage = (e) => {\n  try { const j = JSON.parse(e.data); self.postMessage({ ok: true, isArray: Array.isArray(j) }); }\n  catch (err) { self.postMessage({ ok: false, error: err.message || String(err) }); }\n};`;
+  const blob = new Blob([code], { type: "text/javascript" });
+  return new Worker(URL.createObjectURL(blob));
+}
+
+function flattenWorcester(json) {
+  const out = [];
+  const root = json.WORCESTER || json.worcester;
+  if (!root || typeof root !== 'object') return out;
+  for (const groupName of Object.keys(root)) {
+    const groupObj = root[groupName];
+    if (!groupObj || typeof groupObj !== 'object') continue;
+    for (const category of Object.keys(groupObj)) {
+      const arr = groupObj[category];
+      if (Array.isArray(arr)) {
+        for (const item of arr) {
+          const name = item.name || "";
+          const modelMatch = name.match(/-\s*([A-Z0-9-]+)/i);
+          const model = modelMatch ? modelMatch[1] : undefined;
+          out.push({
+            model,
+            category,
+            group: groupName,
+            name: name,
+            item_text: item.item || item.description || "",
+            price: item.price,
+          });
+        }
+      }
+    }
+  }
+  return out;
+}
+
+export default function App() {
+  const [rawData, setRawData] = useState([]);
+  const [queryRaw, setQueryRaw] = useState("");
+  const [query, setQuery] = useState(""); // debounced
+  const [filters, setFilters] = useState({ thread: "", head: "", length_mm: "" });
+  const [exactOnly, setExactOnly] = useState(false);
+
+  const [isReading, setIsReading] = useState(false);
+  const [readPct, setReadPct] = useState(0);
+  const [parseStatus, setParseStatus] = useState("");
+  const [fileInfo, setFileInfo] = useState(null);
+  const inputRef = useRef(null);
+  const listRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(-1);
+
+  // Debounce query
+  useEffect(() => {
+    const d = debounce((v) => setQuery(v), 150);
+    d(queryRaw);
+  }, [queryRaw]);
+
+  const data = useMemo(() => rawData.map(enrichRecord), [rawData]);
+  const nq = useMemo(() => normalizeQuery(query), [query]);
+
+  // Unique filter values
+  const facets = useMemo(() => {
+    const setThread = new Set();
+    const setHead = new Set();
+    const setLen = new Set();
+    for (const r of data) {
+      const p = r.__parsed || {};
+      if (p.thread) setThread.add(p.thread);
+      if (p.head) setHead.add(p.head);
+      if (Number.isFinite(p.length_mm)) setLen.add(p.length_mm);
+    }
+    const sortNum = (a,b)=>a-b;
+    return {
+      thread: Array.from(setThread).sort(),
+      head: Array.from(setHead).sort(),
+      length_mm: Array.from(setLen).sort(sortNum),
+    };
+  }, [data]);
+
+  const results = useMemo(() => {
+    if (!query && !filters.thread && !filters.head && !filters.length_mm) return [];
+    const scored = data.map((rec) => ({ rec, score: scoreRecord(rec, nq, filters, exactOnly) }));
+    scored.sort((a, b) => b.score - a.score);
+    return scored.filter(x => x.score > -Infinity).slice(0, 20);
+  }, [data, nq, filters, exactOnly, query]);
+
+  useEffect(() => { setActiveIndex(-1); }, [results.length, query, filters, exactOnly]);
+
+  async function handleFile(file) {
+    if (!file) return;
+    setFileInfo({ name: file.name, size: file.size });
+    setIsReading(true); setReadPct(0); setParseStatus("Reading file…");
+
+    try {
+      const text = await readFileWithProgress(file, (p) => setReadPct(p));
+      setParseStatus("Parsing JSON in worker…");
+      await new Promise((resolve, reject) => {
+        const worker = makeJSONWorker();
+        worker.onmessage = (ev) => {
+          const msg = ev.data;
+          if (msg.ok) {
+            try {
+              const parsed = JSON.parse(text);
+              let arr = Array.isArray(parsed) ? parsed : parsed.items || parsed.data || [];
+              if (!Array.isArray(arr) || arr.length === 0) arr = flattenWorcester(parsed);
+              setRawData(arr);
+              setParseStatus(`Ready ✓ Loaded ${arr.length} records`);
+              resolve();
+            } catch (e) { reject(e); }
+          } else { reject(new Error(msg.error)); }
+          worker.terminate();
+        };
+        worker.postMessage(text);
+      });
+    } catch (err) {
+      setParseStatus("Failed: " + (err?.message || String(err)));
+    } finally { setIsReading(false); }
+  }
+
+  function onKeyDown(e) {
+    if (!results.length) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActiveIndex(i => Math.min(i+1, results.length-1)); listRef.current?.children?.[Math.min(activeIndex+1, results.length-1)]?.scrollIntoView({block:'nearest'}); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); setActiveIndex(i => Math.max(i-1, 0)); listRef.current?.children?.[Math.max(activeIndex-1,0)]?.scrollIntoView({block:'nearest'}); }
+    if (e.key === 'Enter' && activeIndex >= 0) {
+      const r = results[activeIndex];
+      if (r) navigator.clipboard?.writeText(r.rec.__parsed.model || r.rec.__parsed.name || "");
+    }
+  }
+
+  const exampleQueries = useMemo(() => {
+    const ex = [];
+    for (const r of data.slice(0, 400)) {
+      const p = r.__parsed || {};
+      if (p.length_mm && p.head) ex.push(`${p.length_mm}mm ${p.head} screw`);
+      if (ex.length >= 6) break;
+    }
+    return Array.from(new Set(ex));
+  }, [data]);
+
+  return (
+    <div className="min-h-screen w-full bg-neutral-950 text-neutral-100 p-6 sm:p-10" onKeyDown={onKeyDown}>
+      <div className="max-w-6xl mx-auto">
+        <header className="mb-6">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Parts Search (Demo)</h1>
+          <p className="mt-2 text-sm opacity-80">Upload the JSON, use filters, and type a natural query. Enter copies the active result's model.</p>
+        </header>
+
+        {/* Uploader */}
+        <div className="rounded-2xl border border-neutral-700 bg-neutral-900/50 p-5 mb-5">
+          <div className="flex items-center gap-3 flex-wrap">
+            <button className="rounded-xl border px-4 py-2 text-sm hover:bg-neutral-800" onClick={() => inputRef.current?.click()}>Choose JSON</button>
+            <input ref={inputRef} type="file" accept="application/json" className="hidden" onChange={(e) => handleFile(e.target.files?.[0])} />
+            {fileInfo && <div className="text-xs opacity-80"><span className="font-semibold">{fileInfo.name}</span><span className="ml-2">({(fileInfo.size/1_000_000).toFixed(1)} MB)</span></div>}
+            <div className="ml-auto flex items-center gap-2 text-xs">
+              <label className="flex items-center gap-2 cursor-pointer select-none">
+                <input type="checkbox" className="accent-blue-500" checked={exactOnly} onChange={(e)=>setExactOnly(e.target.checked)} />
+                Exact only
+              </label>
+            </div>
+          </div>
+          <div className="mt-3 text-xs">
+            {isReading ? (
+              <>
+                <div className="mb-1 opacity-80">Reading…</div>
+                <div className="w-full h-2 bg-neutral-800 rounded-full overflow-hidden"><div className="h-2 bg-blue-500" style={{ width: `${readPct}%` }} /></div>
+                <div className="mt-1 tabular-nums opacity-70">{readPct}%</div>
+              </>
+            ) : (
+              <div className="opacity-70">{parseStatus || "Idle"}</div>
+            )}
+          </div>
+        </div>
+
+        {/* Controls */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
+          <input
+            value={queryRaw}
+            onChange={(e) => setQueryRaw(e.target.value)}
+            placeholder="Try: 16mm hexagon screw, M5 x 16 hex screw, etc."
+            className="md:col-span-2 rounded-2xl bg-neutral-900 border border-neutral-700 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <select value={filters.thread} onChange={e=>setFilters(f=>({...f,thread:e.target.value}))} className="rounded-2xl bg-neutral-900 border border-neutral-700 px-3 py-3">
+            <option value="">Thread</option>
+            {facets.thread.map(v=> <option key={v} value={v}>{v}</option>)}
+          </select>
+          <select value={filters.head} onChange={e=>setFilters(f=>({...f,head:e.target.value}))} className="rounded-2xl bg-neutral-900 border border-neutral-700 px-3 py-3">
+            <option value="">Head</option>
+            {facets.head.map(v=> <option key={v} value={v}>{v}</option>)}
+          </select>
+          <select value={filters.length_mm} onChange={e=>setFilters(f=>({...f,length_mm:e.target.value}))} className="rounded-2xl bg-neutral-900 border border-neutral-700 px-3 py-3">
+            <option value="">Length (mm)</option>
+            {facets.length_mm.map(v=> <option key={v} value={v}>{v}</option>)}
+          </select>
+          <button onClick={()=>setFilters({thread:"",head:"",length_mm:""})} className="rounded-2xl border px-4 py-3 text-sm hover:bg-neutral-900">Reset</button>
+        </div>
+
+        {/* Examples */}
+        {!query && !filters.thread && !filters.head && !filters.length_mm && (
+          <div className="mb-4 text-xs opacity-80 flex flex-wrap gap-2">
+            <div className="opacity-60">Examples:</div>
+            {exampleQueries.map((ex,i)=> (
+              <button key={i} className="rounded-full border px-3 py-1 hover:bg-neutral-900" onClick={()=>setQueryRaw(ex)}>{ex}</button>
+            ))}
+          </div>
+        )}
+
+        {/* Results */}
+        {query || filters.thread || filters.head || filters.length_mm ? (
+          <div className="mb-3 text-sm opacity-80">Top {results.length} results (of {rawData.length})</div>
+        ) : null}
+
+        <div ref={listRef} className="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[60vh] overflow-auto rounded-xl">
+          {results.map(({ rec, score }, i) => (
+            <div key={i} className={`rounded-2xl border bg-neutral-900/50 p-4 transition ${i===activeIndex? 'border-blue-400':'hover:border-neutral-500'}`}
+                 onMouseEnter={()=>setActiveIndex(i)}>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-sm opacity-70">{rec.__parsed.category} {rec.group ? <span className="opacity-60">· {rec.group}</span> : null}</div>
+                  <div className="font-semibold text-base break-words">{highlight(rec.__parsed.name || rec.__parsed.item_text, nq.tokens)}</div>
+                  <div className="text-xs opacity-70 break-words mt-1">{highlight(rec.__parsed.item_text, nq.tokens)}</div>
+                </div>
+                <div className="text-right shrink-0">
+                  <div className="text-xs opacity-70">score</div>
+                  <div className="text-lg font-bold tabular-nums">{score}</div>
+                </div>
+              </div>
+              <div className="mt-2 flex flex-wrap">
+                {formatBadge("thread", rec.__parsed.thread)}
+                {formatBadge("length", rec.__parsed.length_mm ? `${rec.__parsed.length_mm}mm` : undefined)}
+                {formatBadge("head", rec.__parsed.head)}
+                {formatBadge("model", rec.__parsed.model)}
+              </div>
+              <div className="mt-2 text-xs opacity-70">Press <kbd className="px-1 py-0.5 border rounded">Enter</kbd> to copy model: <span className="font-mono">{rec.__parsed.model || "(none)"}</span></div>
+            </div>
+          ))}
+        </div>
+
+        {!query && results.length===0 && (
+          <div className="mt-10 text-sm opacity-70">Tip: exact filters first ensures accuracy. LLMs can be added later only for normalization/rerank.</div>
+        )}
+      </div>
+    </div>
+  );
+}
+
