@@ -25,3 +25,17 @@ dist/
 # data / bundles
 *.ndjson
 *.bundle
+# env & secrets
+.env
+.env.local
+server/.env
+*.env
+# local demo artifacts
+.demo-logs/
+.demo-tmp/
+# build + deps
+node_modules/
+dist/
+# data / bundles
+*.ndjson
+*.bundle
