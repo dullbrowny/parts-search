@@ -1,0 +1,37 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+	root * /usr/share/caddy
+	file_server
+
+	@health path /_/health
+	handle @health {
+		respond 200 {"ok":true} {
+			content_type application/json
+		}
+	}
+
+	# API → Node server
+	handle_path /api/* {
+		reverse_proxy parts-api:8787
+	}
+
+	# Meili → internal search
+	handle_path /meili/* {
+		reverse_proxy meili:7700
+	}
+
+	# SPA fallback
+	try_files {path} /index.html
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+	}
+}
+

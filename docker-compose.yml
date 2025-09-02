@@ -1,0 +1,72 @@
+version: "3.9"
+
+services:
+  meili:
+    image: getmeili/meilisearch:v1.9
+    container_name: meili
+    environment:
+      MEILI_ENV: "production"
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - meili_data:/meili_data
+    # Bind to loopback; Caddy is the only public entrypoint.
+    ports:
+      - "127.0.0.1:7700:7700"
+    restart: unless-stopped
+
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: parts-api
+    env_file: .env.production
+    environment:
+      PORT: "8787"
+      MEILI_HOST: "http://meili:7700"
+      MEILI_INDEX: "parts"
+      # search-only key (filled by deploy.sh)
+      MEILI_API_KEY: "${MEILI_SEARCH_KEY}"
+    depends_on:
+      - meili
+    # loopback; proxied by Caddy
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - ./data:/data:ro
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+      args:
+        # Inject Vite envs at build-time
+        VITE_MEILI_URL: "/meili"
+        VITE_MEILI_INDEX: "${MEILI_INDEX:-parts}"
+        VITE_MEILI_KEY: "${MEILI_SEARCH_KEY}"   # safe: search-only
+        # Non-empty so the Chat widget shows "online" and still hits same-origin
+        VITE_AI_URL: "https://${DOMAIN}"
+        VITE_CHAT_ENABLED: "${VITE_CHAT_ENABLED:-true}"
+        VITE_CHAT_LIMIT: "${VITE_CHAT_LIMIT:-16}"
+    container_name: parts-web
+    env_file: .env.production
+    environment:
+      DOMAIN: "${DOMAIN}"
+      ACME_EMAIL: "${ACME_EMAIL}"
+    depends_on:
+      - server
+      - meili
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  meili_data:
+  caddy_data:
+  caddy_config:
+

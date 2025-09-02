@@ -1,0 +1,33 @@
+# deploy/Dockerfile.web
+# 1) Build Vite frontend with injected env
+FROM node:20-alpine AS build
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+COPY . .
+
+# Accept build-time env for Vite
+ARG VITE_MEILI_URL
+ARG VITE_MEILI_INDEX
+ARG VITE_MEILI_KEY
+ARG VITE_AI_URL
+ARG VITE_CHAT_ENABLED
+ARG VITE_CHAT_LIMIT
+
+# Make them visible to Vite
+ENV VITE_MEILI_URL=$VITE_MEILI_URL
+ENV VITE_MEILI_INDEX=$VITE_MEILI_INDEX
+ENV VITE_MEILI_KEY=$VITE_MEILI_KEY
+ENV VITE_AI_URL=$VITE_AI_URL
+ENV VITE_CHAT_ENABLED=$VITE_CHAT_ENABLED
+ENV VITE_CHAT_LIMIT=$VITE_CHAT_LIMIT
+
+RUN npm run build
+
+# 2) Static hosting + reverse proxy (TLS) with Caddy
+FROM caddy:2.8-alpine
+WORKDIR /srv
+COPY --from=build /app/dist /usr/share/caddy
+COPY deploy/Caddyfile /etc/caddy/Caddyfile
+
