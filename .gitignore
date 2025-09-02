@@ -39,3 +39,24 @@ dist/
 # data / bundles
 *.ndjson
 *.bundle
+# Meili
+meili-data/
+*.mdb
+
+# Env/secrets
+.env
+.env.*
+server/.env
+.env.production
+env.local
+
+# Builds & misc
+node_modules/
+dist/
+build/
+data/*.ndjson
+caddy_data/
+caddy_config/
+.DS_Store
+src/App.jsx.p4.*
+*.bak

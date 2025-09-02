@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:server": "dotenv -e server/.env -- node server/ai-server.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "goldset:gen": "node scripts/generate-goldset.mjs ./data/WORCESTER_structured_data_ranga.json",
@@ -14,7 +15,6 @@
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^17.2.1",
-    "express": "^5.1.0",
     "node-fetch": "^3.3.2",
     "openai": "^5.16.0",
     "react": "^18.2.0",
@@ -24,6 +24,9 @@
     "@playwright/test": "^1.55.0",
     "@tailwindcss/postcss": "latest",
     "@vitejs/plugin-react": "^4.3.1",
+    "dotenv-cli": "^10.0.0",
+    "express": "^5.1.0",
+    "http-proxy-middleware": "^3.0.5",
     "meilisearch": "^0.52.0",
     "tailwindcss": "latest",
     "vite": "^5.3.1"

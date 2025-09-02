@@ -1,14 +1,11 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 
 /**
- * Parts Search – merged, stable drop‑in (with test-friendly IDs)
- * - Deterministic local search + optional MeiliSearch backend
- * - Large-file loader with progress + "Ready ✓ Loaded N"
- * - Query parsing with slots: thread (M5), length (16mm), head (hex|pozi|...)
- * - "Exact only" post-filter that never clears state
- * - Group & Category dropdowns (dependent)
- * - Hidden #fileInput for Playwright; label triggers click
- * - Adds [data-testid="result-card"] for robust e2e
+ * Parts Search – Deterministic UI + Meili + Exact-LLM + Chat (focus + length dropdown)
+ * Keeps all existing behavior. Changes:
+ *  - ChatWidget: autofocus + form submit + z-index/pointer-events/stopPropagation
+ *  - Length control: dropdown with values derived from data, wired into filters
  */
 
 // ---------- Utilities ----------
@@ -24,10 +21,17 @@ function toWords(s) {
 function parseSlotsFromText(s) {
   const t = (s || "").toLowerCase();
   const thread = (t.match(/\bm\d+\b/) || [])[0]?.toUpperCase();
-  const lengthStr = (t.match(/\b(\d+)\s*mm\b/) || [])[1];
+
+  // support "16mm" and "x 16"
+  const lengthStr =
+    (t.match(/\b(\d+)\s*mm\b/) || [])[1] ||
+    (t.match(/\bx\s*([0-9]{1,3})\b/) || [])[1];
   const length_mm = lengthStr ? Number(lengthStr) : undefined;
-  const headRaw = (t.match(/\b(hexagon|hex|pozi|pan|slot|slotted|countersunk|button|cap|allen|torx)\b/) || [])[1];
+
+  const headRaw =
+    (t.match(/\b(hexagon|hex|pozi|pan|slot|slotted|countersunk|button|cap|allen|torx)\b/) || [])[1];
   const head = headRaw === "hexagon" ? "hex" : headRaw;
+
   const model = (t.match(/(\d{5,})\b/g) || []).pop();
   return { thread, length_mm, head, model };
 }
@@ -56,12 +60,7 @@ function enrichRecord(rec, group, category) {
     ...rec,
     group,
     category,
-    __parsed: {
-      name,
-      item_text,
-      words,
-      ...slots,
-    },
+    __parsed: { name, item_text, words, ...slots },
   };
 }
 
@@ -76,25 +75,16 @@ function exactSlotMatch(p, slots) {
 function scoreRecord(rec, nq, filters) {
   const p = rec.__parsed || {};
   let s = 0;
-
-  // Exact slots first
   if (nq.thread && p.thread === nq.thread) s += 10;
   if (nq.length_mm && p.length_mm === nq.length_mm) s += 8;
   if (nq.head && p.head === nq.head) s += 6;
-
-  // Filter matches
   if (filters?.group && rec.group === filters.group) s += 4;
   if (filters?.category && rec.category === filters.category) s += 3;
-
-  // Token overlap
   const set = new Set(p.words || []);
-  for (const tok of nq.tokens || []) if (set.has(tok)) s += 1;
-
-  // Bonus if looks like a screw/bolt and query says so
+  for (const tok of (nq.tokens || [])) if (set.has(tok)) s += 1;
   const txt = (p.item_text || p.name || "").toLowerCase();
   const q = (nq.raw || "").toLowerCase();
   if (/\bscrew|bolt|fastener\b/.test(txt) && /\bscrew|bolt\b/.test(q)) s += 2;
-
   return s;
 }
 
@@ -102,45 +92,78 @@ function uniq(arr) {
   return Array.from(new Set(arr.filter(Boolean)));
 }
 
-// ---------- Meili helper (optional) ----------
-const MEILI_URL   = import.meta.env.VITE_MEILI_URL || '';
-const MEILI_KEY   = import.meta.env.VITE_MEILI_KEY || '';
-const MEILI_INDEX = import.meta.env.VITE_MEILI_INDEX || 'parts';
-const AI_URL      = import.meta.env.VITE_AI_URL || '';
+// Accept { brand -> group -> category -> [parts] } OR { group -> category -> [parts] }
+function flattenPartsFlexible(json) {
+  const out = [];
+  function walk(node, path) {
+    if (Array.isArray(node)) {
+      const group = path.length >= 2 ? path[path.length - 2]
+        : path.length >= 1 ? path[0]
+        : "Ungrouped";
+      const category = path.length >= 1 ? path[path.length - 1] : "Uncategorized";
+      for (const rec of node) out.push(enrichRecord(rec, String(group), String(category)));
+      return;
+    }
+    if (node && typeof node === "object") {
+      for (const [k, v] of Object.entries(node)) {
+        walk(v, path.concat(String(k)));
+      }
+    }
+  }
+  walk(json, []);
+  return out;
+}
+
+// ---------- Meili + AI helpers ----------
+const MEILI_URL   = import.meta.env.VITE_MEILI_URL || "";
+const MEILI_KEY   = import.meta.env.VITE_MEILI_KEY || "";
+const MEILI_INDEX = import.meta.env.VITE_MEILI_INDEX || "parts";
+const AI_URL      = import.meta.env.VITE_AI_URL || "";
+const CHAT_ENABLED = (import.meta.env.VITE_CHAT_ENABLED === "true");
 const USE_MEILI   = !!(MEILI_URL && MEILI_KEY);
 
-async function meiliSearch({ q, filters, limit = 20 }) {
-  const filter = [];
-  if (filters.group)    filter.push(`group = "${filters.group.replace(/"/g, '\\"')}"`);
-  if (filters.category) filter.push(`category = "${filters.category.replace(/"/g, '\\"')}"`);
-  if (filters.thread)   filter.push(`thread = "${filters.thread}"`);
-  if (filters.head)     filter.push(`head = "${filters.head}"`);
-  if (filters.length_mm) filter.push(`(length = ${Number(filters.length_mm)} OR length = "${Number(filters.length_mm)}")`);
+function escapeVal(v) {
+  return String(v).replace(/"/g, '\\"');
+}
 
-  const body = { q, limit, filter: filter.length ? filter : undefined };
+// Build a Meili filter clause from UI dropdowns (now includes length select)
+function buildUiFilterClause(filters) {
+  const clauses = [];
+  if (filters.group)    clauses.push(`group = "${escapeVal(filters.group)}"`);
+  if (filters.category) clauses.push(`category = "${escapeVal(filters.category)}"`);
+  if (filters.thread)   clauses.push(`thread = "${filters.thread}"`);
+  if (filters.head)     clauses.push(`head = "${filters.head}"`);
+  if (filters.length_mm) {
+    const n = Number(filters.length_mm);
+    if (!Number.isNaN(n)) clauses.push(`(length = ${n} OR length = "${n}")`);
+  }
+  return clauses.join(" AND ");
+}
+
+async function meiliSearch({ q, filters, limit = 20 }) {
+  const uiClause = buildUiFilterClause(filters);
+  const body = { q, limit, filter: uiClause || undefined };
   const res = await fetch(`${MEILI_URL}/indexes/${MEILI_INDEX}/search`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${MEILI_KEY}`
-    },
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${MEILI_KEY}` },
     body: JSON.stringify(body),
   });
   if (!res.ok) throw new Error(`Meili search failed: ${res.status}`);
   return res.json();
 }
 
-
 async function aiExtractFilter(q) {
   if (!AI_URL) return null;
   const res = await fetch(`${AI_URL}/api/ai/extract`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ query: q })
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query: q }),
   });
   if (!res.ok) return null;
   const j = await res.json();
   return j?.filter || null;
 }
+
 function Badge({ label, value }) {
   if (value === undefined || value === null || value === "") return null;
   return (
@@ -159,99 +182,266 @@ function PrettyJSON({ value }) {
   );
 }
 
+// ---------- Floating Chat Widget (single input, NL chat, 16 results, show more) ----------
+function ChatWidget({ onUseQuery }) {
+  const [open, setOpen] = React.useState(false);
+  const [busy, setBusy] = React.useState(false);
+  const [input, setInput] = React.useState("");
+  const [messages, setMessages] = React.useState([
+    { role: "system", text: "Ask for a part, e.g. 'M5 x 16 hex exact'." }
+  ]);
+
+  const [limit, setLimit] = React.useState(Number(import.meta.env.VITE_CHAT_LIMIT || 16));
+  const [lastQuery, setLastQuery] = React.useState("");
+  const [lastTotal, setLastTotal] = React.useState(null);
+
+  const paneRef = React.useRef(null);
+  const inputRef = React.useRef(null);
+
+  const AI_URL   = import.meta.env.VITE_AI_URL || "";
+  const API_CHAT = AI_URL ? `${AI_URL}/api/ai/chat` : "/api/ai/chat";
+  const API_EXACT = AI_URL ? `${AI_URL}/api/ai/exact-search` : "/api/ai/exact-search";
+  const online = !!AI_URL;
+
+  React.useEffect(() => { if (open) setTimeout(() => inputRef.current?.focus(), 0); }, [open]);
+  React.useEffect(() => { if (open && paneRef.current) paneRef.current.scrollTop = paneRef.current.scrollHeight; }, [open, messages]);
+
+  async function runChat(q, lim) {
+    // Try NL route first
+    try {
+      const r = await fetch(API_CHAT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ history: messages.filter(m => m.role !== "system"), user: q, limit: lim })
+      });
+      if (r.ok) {
+        const j = await r.json();
+        if (j.ok) return j;
+      }
+      throw new Error("chat not available");
+    } catch {
+      // Fallback: exact-search
+      const r = await fetch(API_EXACT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: q, limit: lim })
+      });
+      const j = await r.json();
+      return {
+        ok: true,
+        text: j.filter ? `I applied this filter:\n${j.filter}` : `I searched for: “${q}”`,
+        filter: j.filter || "",
+        results: j.results || [],
+        estimatedTotalHits: j.estimatedTotalHits ?? (j.results ? j.results.length : 0),
+      };
+    }
+  }
+
+  async function runQuery(q, lim) {
+    if (!q || !online) return;
+    setBusy(true);
+    setMessages(m => [...m, { role: "user", text: q }]);
+    try {
+      const j = await runChat(q, lim);
+
+      const total = j.estimatedTotalHits ?? j.total ?? (j.results ? j.results.length : 0);
+      const lines = [];
+      if (j.text) lines.push(j.text);
+      lines.push(
+        `Top ${Math.min(lim, j.results?.length || 0)} result(s)` +
+        (total && total > (j.results?.length || 0) ? ` of ${total}` : "") + ":"
+      );
+      (j.results || []).slice(0, lim).forEach((h, i) => {
+        const name = h.name || h.item_text || h.model || h.id;
+        const g = h.group ? ` — ${h.group}` : "";
+        lines.push(`${i + 1}. ${name}${g}`);
+      });
+
+      setLastQuery(q);
+      setLastTotal(total || null);
+      setMessages(m => [...m, { role: "assistant", text: lines.join("\n"), raw: j }]);
+    } catch (e) {
+      setMessages(m => [...m, { role: "assistant", text: `Error: ${String(e.message || e)}` }]);
+    } finally {
+      setBusy(false);
+      setTimeout(() => inputRef.current?.focus(), 0); // keep focus
+    }
+  }
+
+  function onSubmit(e) {
+    e.preventDefault();
+    const q = input.trim();
+    if (!q) return;
+    setInput("");
+    runQuery(q, limit);
+  }
+  function onKeyDown(e) {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); onSubmit(e); }
+  }
+  function showMore() {
+    if (!lastQuery) return;
+    const n = limit + 16;
+    setLimit(n);
+    runQuery(lastQuery, n);
+  }
+
+  const lastUserQuery = [...messages].reverse().find(m => m.role === "user")?.text || "";
+
+  return (
+    <>
+      <button
+        onClick={() => setOpen(v => !v)}
+        className="fixed bottom-6 right-6 z-[1000] rounded-full px-4 py-3 shadow-lg border bg-neutral-900 hover:bg-neutral-800"
+        title="Parts chat"
+      >
+        {open ? "Close chat" : "Chat"}
+      </button>
+
+      {open && (
+        <div className="fixed bottom-20 right-6 z-[1000] w-[min(420px,calc(100vw-2rem))] max-h-[70vh] rounded-2xl border bg-neutral-950/95 backdrop-blur p-3 shadow-xl">
+          <div className="flex items-center justify-between">
+            <div className="font-semibold">Parts Assistant</div>
+            <div className="text-xs opacity-60">{online ? "online" : "offline"}</div>
+          </div>
+
+          <div ref={paneRef} className="mt-2 space-y-2 text-sm max-h-[58vh] overflow-auto">
+            {messages.map((m, i) => (
+              <div key={i} className={m.role === "user" ? "text-right" : ""}>
+                <pre className="whitespace-pre-wrap break-all font-mono rounded-xl border px-3 py-2 bg-neutral-900 max-h-48 overflow-auto">
+                  {m.text}
+                </pre>
+                {m.role === "assistant" && m.raw?.results && (
+                  <div className="mt-1 flex flex-wrap gap-2">
+                    <button
+                      className="text-xs rounded-lg border px-2 py-1 hover:bg-neutral-900"
+                      onClick={() => onUseQuery?.(lastUserQuery)}
+                    >
+                      Use in search
+                    </button>
+                    <button
+                      className="text-xs rounded-lg border px-2 py-1 hover:bg-neutral-900"
+                      onClick={() => navigator.clipboard.writeText(m.raw?.filter || "")}
+                    >
+                      Copy filter
+                    </button>
+                    {(lastTotal && lastTotal > limit) && (
+                      <button
+                        className="text-xs rounded-lg border px-2 py-1 hover:bg-neutral-900"
+                        onClick={showMore}
+                        title={`Show more (currently ${limit}${lastTotal ? ` of ${lastTotal}` : ""})`}
+                      >
+                        Show more
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <form onSubmit={onSubmit} className="mt-2 flex gap-2">
+            <input
+              id="parts-chat-input"
+              ref={inputRef}
+              type="text"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={onKeyDown}
+              className="flex-1 rounded-xl bg-neutral-900 border border-neutral-700 px-3 py-2 text-sm
+                         text-neutral-100 placeholder-neutral-500 caret-white selection:bg-blue-600 selection:text-white"
+              placeholder="Type a query…"
+            />
+            <button
+              type="submit"
+              disabled={busy || !online}
+              className="rounded-xl border px-3 py-2 text-sm hover:bg-neutral-900 disabled:opacity-50"
+              title={online ? "Send" : "Server offline"}
+            >
+              Send
+            </button>
+          </form>
+        </div>
+      )}
+    </>
+  );
+}
+
+// ---------- Main App ----------
 export default function App() {
   const [rawData, setRawData] = useState([]);
   const [query, setQuery] = useState("");
   const [exactOnly, setExactOnly] = useState(false);
 
   const [filters, setFilters] = useState({
-    group: "",
-    category: "",
-    thread: "",
-    head: "",
-    length_mm: p.length_mm != null
-                ? (typeof p.length_mm === "string" ? Number(p.length_mm) : p.length_mm)
-                : (p.length != null ? (typeof p.length === "string" ? Number(p.length) : p.length) : undefined), setIsLoading] = useState(false);
+    group: "", category: "", thread: "", head: "", length_mm: ""
+  });
+  const [isLoading, setIsLoading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [readyCount, setReadyCount] = useState(0);
   const [errorMsg, setErrorMsg] = useState("");
-
   const [remoteResults, setRemoteResults] = useState(null);
+  const [usedExactLLM, setUsedExactLLM] = useState(false);
 
   const nq = useMemo(() => normalizeQuery(query), [query]);
 
   const groups = useMemo(() => uniq(rawData.map(d => d.group)), [rawData]);
   const categoriesForGroup = useMemo(() => {
-    const cg = rawData.filter(d => !filters.group || d.group === filters.group).map(d => d.category);
+    const cg = rawData
+      .filter(d => !filters.group || d.group === filters.group)
+      .map(d => d.category);
     return uniq(cg);
   }, [rawData, filters.group]);
 
-  async function loadJsonFile(file) {
-    setErrorMsg("");
-    setIsLoading(true);
-    setProgress(0);
-    setRemoteResults(null);
+  // NEW: unique length values from data (for dropdown)
+  const lengthsSorted = useMemo(() => {
+    const vals = [];
+    for (const d of rawData) {
+      const p = d.__parsed || d;
+      let n = p?.length_mm;
+      if (n == null && p?.length != null) n = p.length;
+      const num = Number(n);
+      if (!Number.isNaN(num)) vals.push(num);
+    }
+    return Array.from(new Set(vals)).sort((a, b) => a - b);
+  }, [rawData]);
 
+  async function loadJsonFile(file) {
+    setErrorMsg(""); setIsLoading(true); setProgress(0); setRemoteResults(null);
     try {
       const text = await new Promise((resolve, reject) => {
         const fr = new FileReader();
         fr.onerror = () => reject(fr.error || new Error("Failed to read file"));
         fr.onprogress = (e) => {
-          if (e.lengthComputable) {
-            const pct = Math.floor((e.loaded / e.total) * 100);
-            setProgress(Math.min(99, pct));
-          }
+          if (e.lengthComputable) setProgress(Math.min(99, Math.floor((e.loaded / e.total) * 100)));
         };
         fr.onload = () => resolve(String(fr.result || ""));
         fr.readAsText(file);
       });
 
       const json = JSON.parse(text);
-      const flattened = [];
-
-      for (const brandKey of Object.keys(json)) {
-        const brandObj = json[brandKey];
-        if (brandObj && typeof brandObj === "object") {
-          for (const groupKey of Object.keys(brandObj)) {
-            const catObj = brandObj[groupKey];
-            if (catObj && typeof catObj === "object") {
-              for (const catKey of Object.keys(catObj)) {
-                const arr = Array.isArray(catObj[catKey]) ? catObj[catKey] : [];
-                for (const rec of arr) flattened.push(enrichRecord(rec, groupKey, catKey));
-              }
-            }
-          }
-        }
-      }
-
-      setRawData(flattened);
-      setReadyCount(flattened.length);
-      setProgress(100);
-      setIsLoading(false);
+      const flattened = flattenPartsFlexible(json); // robust loader
+      setRawData(flattened); setReadyCount(flattened.length);
+      setProgress(100); setIsLoading(false);
     } catch (err) {
-      console.error(err);
-      setErrorMsg((err && err.message) || "Could not parse JSON");
-      setIsLoading(false);
+      console.error(err); setErrorMsg(err?.message || "Could not parse JSON"); setIsLoading(false);
     }
   }
 
-  function onFileInputChange(e) {
-    const f = e.target.files?.[0];
-    if (f) loadJsonFile(f);
-  }
+  function onFileInputChange(e) { const f = e.target.files?.[0]; if (f) loadJsonFile(f); }
 
   const localResults = useMemo(() => {
     if (rawData.length === 0) return [];
     if (!query && !filters.thread && !filters.head && !filters.length_mm && !filters.group && !filters.category) return [];
-
     const scored = rawData
       .filter(rec =>
         (!filters.group || rec.group === filters.group) &&
         (!filters.category || rec.category === filters.category)
       )
-      .map(rec => ({ rec, score: scoreRecord(rec, nq, filters) }));
-
-    scored.sort((a, b) => b.score - a.score);
+      .map(rec => ({ rec, score: scoreRecord(rec, nq, filters) }))
+      .sort((a, b) => b.score - a.score);
 
     let arr = scored.slice(0, 50);
     if (exactOnly && (nq.thread || nq.head || nq.length_mm)) {
@@ -260,12 +450,11 @@ export default function App() {
     return arr;
   }, [rawData, nq, filters, exactOnly, query]);
 
+  // Meili / Exact-LLM fetcher
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      if (!USE_MEILI) { setRemoteResults(null); return; }
-      if (rawData.length === 0) { setRemoteResults(null); return; }
-
+      if (!USE_MEILI || rawData.length === 0) { setRemoteResults(null); return; }
       const anyFilter = filters.group || filters.category || filters.thread || filters.head || filters.length_mm;
       if (!query && !anyFilter) { setRemoteResults([]); return; }
 
@@ -273,7 +462,31 @@ export default function App() {
         .filter(Boolean).join(' ');
 
       try {
-        const r = await meiliSearch({ q: qtext, filters });
+        let r;
+        if (exactOnly && AI_URL) {
+          // LLM filter + UI filters (ANDed)
+          setUsedExactLLM(true);
+          const llm = await aiExtractFilter(query || qtext);
+          const uiClause = buildUiFilterClause(filters);
+          const merged = [llm, uiClause].filter(Boolean).map(s => `(${s})`).join(" AND ");
+
+          if (!merged) {
+            setUsedExactLLM(false);
+            r = await meiliSearch({ q: qtext, filters });
+          } else {
+            const res = await fetch(`${MEILI_URL}/indexes/${MEILI_INDEX}/search`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Authorization": `Bearer ${MEILI_KEY}` },
+              body: JSON.stringify({ q: "", limit: 20, filter: merged }),
+            });
+            if (!res.ok) throw new Error(`Meili search failed: ${res.status}`);
+            r = await res.json();
+          }
+        } else {
+          setUsedExactLLM(false);
+          r = await meiliSearch({ q: qtext, filters });
+        }
+
         if (cancelled) return;
         const hits = (r.hits || []).map(h => {
           const p = h.__parsed || h;
@@ -284,7 +497,9 @@ export default function App() {
               name: p.name || p.item_text || p.title || "",
               item_text: p.item_text || p.item || "",
               thread: p.thread,
-              length_mm: typeof p.length_mm === "string" ? Number(p.length_mm) : p.length_mm,
+              length_mm: p.length_mm != null
+                ? (typeof p.length_mm === "string" ? Number(p.length_mm) : p.length_mm)
+                : (p.length != null ? (typeof p.length === "string" ? Number(p.length) : p.length) : undefined),
               head: p.head,
               words: toWords([p.name, p.item_text, p.title, h.group, h.category].join(" ")),
               model: p.model || (p.name && (p.name.match(/(\d{5,})\b/g) || []).pop()) || undefined,
@@ -308,6 +523,7 @@ export default function App() {
 
   const display = remoteResults !== null ? remoteResults : localResults;
 
+  // keep category list consistent with selected group
   useEffect(() => {
     if (!filters.group) return;
     if (filters.category && !categoriesForGroup.includes(filters.category)) {
@@ -330,7 +546,9 @@ export default function App() {
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div>
               <div className="font-semibold">Upload JSON</div>
-              <div className="text-xs opacity-70">Nested format supported: {"{ brand: { group: { category: [parts] } } }"}</div>
+              <div className="text-xs opacity-70">
+                Nested supported: {"{ brand: { group: { category: [parts] } } }"} or {"{ group: { category: [parts] } }"}
+              </div>
             </div>
 
             <div className="flex items-center gap-2">
@@ -359,7 +577,7 @@ export default function App() {
         </div>
 
         {/* Controls */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 mb-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 mb-4">
           <div className="col-span-1">
             <input
               id="searchInput"
@@ -378,7 +596,7 @@ export default function App() {
             )}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <label className="inline-flex items-center gap-2 text-sm">
               <input
                 id="exactOnly"
@@ -409,18 +627,21 @@ export default function App() {
               {["hex","pozi","pan","slot","countersunk","button","cap","allen","torx"].map(h => <option key={h} value={h}>{h}</option>)}
             </select>
 
-            <input
-              id="lengthInput"
-              type="number"
-              min="0"
-              placeholder="Length (mm)"
-              value={filters.length_mm}
+            {/* NEW: Length dropdown (not greyed input) */}
+            <select
+              id="lengthSelect"
+              className="w-36 shrink-0 rounded-xl bg-neutral-900 border border-neutral-700 px-3 py-2 text-sm"
+              value={String(filters.length_mm || "")}
               onChange={(e) => setFilters(f => ({ ...f, length_mm: e.target.value }))}
-              className="w-32 rounded-xl bg-neutral-900 border border-neutral-700 px-3 py-2 text-sm"
-            />
+            >
+              <option value="">Length (mm)</option>
+              {lengthsSorted.map(n => (
+                <option key={n} value={String(n)}>{n} mm</option>
+              ))}
+            </select>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 lg:col-span-2">
             <select
               id="groupSelect"
               className="flex-1 rounded-xl bg-neutral-900 border border-neutral-700 px-3 py-2 text-sm"
@@ -449,6 +670,7 @@ export default function App() {
           Showing <span className="font-semibold">{(Array.isArray(display) ? display.length : 0)}</span> results
           {readyCount ? <> (of {readyCount})</> : null}
           {exactOnly ? <span className="ml-2 px-2 py-0.5 rounded-full border text-xs">exact</span> : null}
+          {exactOnly && usedExactLLM ? <span className="ml-2 px-2 py-0.5 rounded-full border text-xs">exact-llm</span> : null}
           {USE_MEILI && remoteResults !== null ? <span className="ml-2 px-2 py-0.5 rounded-full border text-xs">meili</span> : null}
         </div>
 
@@ -487,6 +709,14 @@ export default function App() {
 
         <footer className="mt-10 text-xs opacity-60">Accuracy-first deterministic search · Meili optional</footer>
       </div>
+
+      {/* Floating chat (flagged) */}
+      {CHAT_ENABLED && (
+        <ChatWidget
+          onUseQuery={(q) => { if (q) { setQuery(q); setExactOnly(true); } }}
+        />
+      )}
     </div>
   );
 }
+

@@ -1,5 +1,8 @@
-import { normThread, normHead, toIntOrNull, buildMeiliFilterFromSlots } from '../scripts/slot-utils.mjs';
 // server/ai-server.mjs
+
+import { normThread, normHead, toIntOrNull, buildMeiliFilterFromSlots } from '../scripts/slot-utils.mjs';
+import fetch from "node-fetch";
+
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
@@ -146,18 +149,42 @@ async function meiliSearch({ query, group, category, limit = 20 }) {
 }
 
 // ---- routes ----
-app.get('/api/health', async (req, res) => {
+
+// /api/health — shows Meili + OpenAI + key presence
+app.get('/api/health', async (_req, res) => {
   try {
-    await meili.health();
+    const host  = process.env.MEILI_HOST || 'http://127.0.0.1:7700';
+    const index = process.env.MEILI_INDEX || 'parts';
+
+    // ping Meili directly (no auth required for /health)
+    const ping = await fetch(`${host}/health`).then(r => r.json()).catch(() => ({}));
+    const meiliOk = ping?.status === 'available' || ping?.status === 'ok';
+
+    const authPresent = !!(
+      process.env.MEILI_API_KEY ||
+      process.env.MEILI_SEARCH_KEY ||
+      process.env.MEILI_KEY ||
+      process.env.MEILI_MASTER_KEY
+    );
+
     res.json({
-      ok: true,
-      ai: !!openai,
-      meili: true,
-      index: MEILI_INDEX,
-      host: MEILI_HOST
+      ok: meiliOk,
+      ai: !!process.env.OPENAI_API_KEY,
+      meili: meiliOk,
+      index,
+      host,
+      auth: authPresent,   // <- this is the new field you asked for
     });
   } catch (e) {
-    res.status(500).json({ ok: false, error: String(e) });
+    res.json({
+      ok: false,
+      ai: !!process.env.OPENAI_API_KEY,
+      meili: false,
+      index: process.env.MEILI_INDEX,
+      host: process.env.MEILI_HOST,
+      auth: !!(process.env.MEILI_API_KEY || process.env.MEILI_SEARCH_KEY || process.env.MEILI_KEY || process.env.MEILI_MASTER_KEY),
+      error: String(e),
+    });
   }
 });
 
@@ -189,6 +216,54 @@ app.listen(PORT, () => {
   console.log(`[ai-server] Meili index="${MEILI_INDEX}" host=${MEILI_HOST} | OpenAI=${!!openai}`);
 });
 
+
+// Natural-language chat → returns text + applied filter + top hits
+app.post('/api/ai/chat', async (req, res) => {
+  try {
+    const { history = [], user = "", limit = 12 } = req.body || {};
+    const q = String(user || "").trim();
+    if (!q) return res.status(400).json({ ok: false, error: "empty" });
+
+    // 1) Extract slots just like /api/ai/exact-search
+    const slots = await llmExtract(q);
+    const filter = buildMeiliFilterFromSlots(slots);
+
+    // 2) Decide search mode (pure filter when "exact" or when we have useful slots)
+    const wantsExact = /\b(exact|strict|equals?)\b/i.test(q);
+    const queryForMeili = (wantsExact || filter) ? "" : q;
+
+    // 3) Run Meili using the SAME client/index you already use (carries API key)
+    const r = await idx().search(queryForMeili, {
+      filter: filter || undefined,
+      limit: limit || 12,
+    });
+
+    const hits = r.hits || [];
+    const total = r.estimatedTotalHits ?? hits.length;
+
+    // 4) Friendly, auditable text
+    const lines = [];
+    if (wantsExact || filter) lines.push(`I applied this filter:\n${filter || "(none)"}`);
+    else lines.push(`I searched for: “${q}”`);
+    lines.push(`Top ${Math.min(limit, hits.length)} result(s):`);
+    hits.slice(0, limit).forEach((h, i) => {
+      const name = h.name || h.item_text || h.model || h.id;
+      const g = h.group ? ` — ${h.group}` : "";
+      lines.push(`${i + 1}. ${name}${g}`);
+    });
+
+    return res.json({
+      ok: true,
+      text: lines.join("\n"),
+      filter,
+      slots,
+      results: hits.slice(0, limit),
+      estimatedTotalHits: total,
+    });
+  } catch (e) {
+    return res.status(200).json({ ok: false, error: String(e.message || e) });
+  }
+});
 
 app.post('/api/ai/exact-search', async (req, res) => {
   const { query = '', limit = 20 } = req.body || {};
