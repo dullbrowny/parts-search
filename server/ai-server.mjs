@@ -77,7 +77,7 @@ Only return JSON.`;
     };
     slots.thread = slots.thread ? normThread(slots.thread) : null;
     const n = toIntOrNull(slots.length);
-    slots.length = n ?? (slots.length === '' ? null : slots.length);
+    slots.length = (n && n > 0) ? n : null;
     slots.head = normHead(slots.head);
     return slots;
   }

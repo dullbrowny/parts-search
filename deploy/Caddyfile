@@ -1,37 +1,39 @@
 {
-	email {$ACME_EMAIL}
+  email {$ACME_EMAIL}
 }
 
 {$DOMAIN} {
-	encode zstd gzip
-	root * /usr/share/caddy
-	file_server
+  encode zstd gzip
+  root * /usr/share/caddy
 
-	@health path /_/health
-	handle @health {
-		respond 200 {"ok":true} {
-			content_type application/json
-		}
-	}
+  # Health (JSON)
+  @health path /_/health
+  handle @health {
+    header Content-Type application/json
+    respond "{\"ok\":true}" 200
+  }
 
-	# API → Node server
-	handle_path /api/* {
-		reverse_proxy parts-api:8787
-	}
+  # API — preserve /api prefix
+  handle /api/* {
+    reverse_proxy parts-api:8787
+  }
 
-	# Meili → internal search
-	handle_path /meili/* {
-		reverse_proxy meili:7700
-	}
+  # Meili — ok to strip /meili
+  handle_path /meili/* {
+    reverse_proxy meili:7700
+  }
 
-	# SPA fallback
-	try_files {path} /index.html
+  # Everything else → SPA
+  handle {
+    try_files {path} /index.html
+    file_server
+  }
 
-	header {
-		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
-		X-Content-Type-Options "nosniff"
-		Referrer-Policy "strict-origin-when-cross-origin"
-		X-Frame-Options "DENY"
-	}
+  # Security headers
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    X-Frame-Options "DENY"
+  }
 }
-

@@ -1,9 +1,9 @@
-version: "3.9"
 
 services:
   meili:
     image: getmeili/meilisearch:v1.9
     container_name: meili
+    env_file: .env.production
     environment:
       MEILI_ENV: "production"
       MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
@@ -26,7 +26,6 @@ services:
       MEILI_HOST: "http://meili:7700"
       MEILI_INDEX: "parts"
       # search-only key (filled by deploy.sh)
-      MEILI_API_KEY: "${MEILI_SEARCH_KEY}"
     depends_on:
       - meili
     # loopback; proxied by Caddy
@@ -63,6 +62,7 @@ services:
     volumes:
       - caddy_data:/data
       - caddy_config:/config
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
     restart: unless-stopped
 
 volumes:
