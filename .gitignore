@@ -60,3 +60,5 @@ caddy_config/
 .DS_Store
 src/App.jsx.p4.*
 *.bak
+
+ec2-deploy-fixes.patch
